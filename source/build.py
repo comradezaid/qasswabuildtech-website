@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "27"
+VER = "28"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -604,6 +604,23 @@ mq_items = ["4 BHK Residences", "Gated Communities", "Duplex Homes", "Site Visit
 mq = "".join(f"<span>{e(t)}</span>" for t in mq_items * 2)
 proj_opts = "".join(f"<option>{e(p['name'])}</option>" for p in PROJECTS)
 
+REVIEWS_URL = "https://share.google/4MzAjgniCwEslHEZk"
+REVIEWS = [
+ ("Munaf S.", "Exceptional experience working with Qasswa Buildtech! They guided us with complete honesty and always suggested what was best for us instead of just making a sale. Their positive attitude and caring nature made the entire experience smooth and memorable. Highly recommend for anyone looking to invest or buy property in Aligarh."),
+ ("Mohammad U.", "Really impressed with the team at Qasswa Buildtech. They are knowledgeable about Aligarh properties and genuinely take the time to understand what the client is looking for. The team was responsive, professional, and honest with their suggestions. The complete experience was smooth and comfortable. Highly recommended!"),
+ ("Abdul M.", "From Start to finish, the team at Qasswa Buildtech Pvt. Ltd. provided exceptional service. Their expertise and professionalism made buying my home a breeze…"),
+ ("Nazim Q.", "Professional, Dedicated & trustworthy real estate consultant & developers in Aligarh. There deals are very transparent."),
+]
+def reviews_section(alt=False):
+    star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>'
+    cards = "".join(f'<figure class="rev rv d{i}"><div class="stars" role="img" aria-label="5 out of 5 stars">{star * 5}</div><blockquote>“{e(t)}”</blockquote><figcaption><span class="av">{e(n[0])}</span><b>{e(n)}</b><small>Google review</small></figcaption></figure>' for i, (n, t) in enumerate(REVIEWS))
+    return f'''<section class="sec{" alt" if alt else ""}" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label">Client reviews</span><h2 id="rev-h">What our clients <em>say.</em></h2></div><a class="arrow-link" href="{REVIEWS_URL}" target="_blank" rel="noopener">Read all reviews on Google <span>{I["arrow"]}</span></a></div>
+    <div class="revs">{cards}</div>
+  </div>
+</section>'''
+
 home = f'''<section class="hero" aria-label="Featured projects">
   <div class="slides">{slides}</div>
   <div class="hero-in"><div class="wrap">
@@ -653,6 +670,7 @@ home = f'''<section class="hero" aria-label="Featured projects">
 
 
 
+{reviews_section()}
 <section class="sec" aria-labelledby="who-h">
   <div class="wrap">
     <div class="intro">
@@ -864,6 +882,7 @@ about = page_hero("About", "About us", "Your trusted real estate <em>partner.</e
     <div class="vgrid">{"".join(f'<div class="vcard rv d{i}"><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(VALUES))}</div>
   </div>
 </section>
+{reviews_section()}
 @@IGABOUT@@'''
 pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh. Learn about our story, vision, mission and values.", about, "About", "og-share.jpg", None, False)
 
