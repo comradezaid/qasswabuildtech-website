@@ -98,7 +98,7 @@ PROJECTS = [
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Luxury apartments",
   "area_label": "Manzoorgarhi Road, Aligarh",
   "developer": ("Agile Builders & Developers", "AB", "Aligarh Luxury Apartment is the flagship project of Agile Builders & Developers, whose motto is to create value with quality construction. Their office is on Qila Road, Barola Bye Pass, Aligarh."),
-  "price": "Price on request", "price_note": "5% discount on full cash payment. Call for the latest price list.",
+  "price": "₹50 Lakh", "price_note": "5% discount on full cash payment. Call for the full price list.",
   "cover": "ala-night", "cover_alt": "Aligarh Luxury Apartment building at night, Manzoorgarhi Road, Aligarh",
   "card_img": "ala-day",
   "gallery": [("ala-night", "Night view"), ("ala-day", "Day view"), ("ala-bedroom", "Bedroom (interior concept)"), ("ala-kitchen", "Kitchen (interior concept)"),
@@ -163,7 +163,7 @@ PROJECTS = [
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Near Monarch Apartment, Aligarh",
   "developer": ("Five Star Infra Build", "5★", "Five Star Infra Build is not new to construction, with many completed projects in Aligarh: Square Tower and Landmark Mall on Marris Road, Great Shopping Mall on Ramghat Road, Silver Apartment, Urban Heights, Amir Nisha Tower, Azra Tower, Al Barah Tower, Shifat Residency and Shaheen Plaza. The group is also in the cold storage business. SkyView is its new residential venture."),
-  "price": "Price on request", "price_note": "Call for the latest price list and available flats.",
+  "price": "₹48 Lakh", "price_note": "Call for the full price list and available flats.",
   "cover": "sky-night", "cover_alt": "SkyView apartment towers at night, near Monarch Apartment, Aligarh",
   "card_img": "sky-day",
   "gallery": [("sky-day", "SkyView elevation"), ("sky-night", "Night view"), ("sky-front", "Front view"), ("sky-street", "Street-level shops and entrance"),
@@ -222,7 +222,7 @@ PROJECTS = [
   "tagline": "33 luxury villas of about 200 sq yards",
   "status": "Ongoing", "tags": "ongoing duplex", "type": "Luxury villas",
   "area_label": "Delhi Bypass Road, Manjoor Garhi, Aligarh", "developer": None,
-  "price": "Price on request", "price_note": "Call for the latest price list and villa availability.",
+  "price": "₹1 Cr", "price_note": "Call for the full price list and villa availability.",
   "cover": "aster-render-1", "cover_alt": "Aster Villas: double-storey luxury villa elevation",
   "card_img": "aster-render-4",
   "gallery": [("aster-render-1", "Villa elevation"), ("aster-render-4", "Street view with private gate and parking"), ("aster-render-2", "First-floor sit-out balcony"),
@@ -249,7 +249,7 @@ PROJECTS = [
    ("How many villas are planned?", "33 villas, as shown on the layout plan."),
    ("How many bedrooms does a villa have?", "Four: two on the ground floor (including the master bedroom) and two on the first floor."),
    ("Where is Aster Villas?", "On the Delhi Bypass Road, near Manjoor Garhi, Aligarh."),
-   ("What is the price?", "Prices are shared on request. Call or WhatsApp us for the latest price list and availability."),
+   ("What is the price?", "Aster Villas start from about ₹1 Cr. Call or WhatsApp us for the full price list and villa availability."),
   ],
  },
  {
@@ -258,7 +258,7 @@ PROJECTS = [
   "status": "Ongoing", "progress": 90, "role": "partner", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Baraula Bypass, Aligarh",
   "developer": None,
-  "price": "Price on request", "price_note": "Call for the latest price list and available floors.",
+  "price": "₹65 Lakh", "price_note": "Call for the full price list and available floors.",
   "cover": "al-bilal-elevation", "cover_alt": "Al Bilal Heights residential building elevation on Baraula Bypass, Aligarh",
   "gallery": [("al-bilal-elevation", "Building elevation"), ("al-bilal-street", "View from the road"), ("al-bilal-living", "Living room (interior concept)"),
               ("al-bilal-bedroom", "Bedroom (interior concept)"), ("al-bilal-kitchen", "Modular kitchen (interior concept)"), ("al-bilal-living-2", "Lounge and dining (interior concept)"),
@@ -306,7 +306,7 @@ PROJECTS = [
   "card_img": "cosmos-card", "hero_img": "cosmos-card",
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Aligarh", "developer": ("Silver Stone Developers", "SS", "The developer of Cosmos Heights, a residential project designed for families who value spacious living, elegant architecture and a greener environment."),
-  "price": "Price on request", "price_note": "Call for the latest price list and offers.",
+  "price": "₹70 Lakh", "price_note": "Call for the full price list and offers.",
   "cover": "cosmos-heights", "cover_alt": "Cosmos Heights 8-floor residential tower in Aligarh",
   "gallery": [("cosmos-heights", "Cosmos Heights elevation")],
   "card": [("Config", "4 BHK"), ("Floors", "8"), ("Type", "Apartments")],
@@ -334,7 +334,7 @@ PROJECTS = [
   "tagline": "Modern 4-bedroom duplex homes in Chilkora",
   "status": "Ongoing", "tags": "ongoing duplex", "type": "Duplex homes",
   "area_label": "Chilkora, near Rainbow III, Aligarh", "developer": ("Cicon Infrasolution Pvt. Ltd.", "CI", "The developer of Ashiyana Greens Phase-II, offering thoughtfully planned duplex homes with modern specifications in Aligarh."),
-  "price": "Price on request", "price_note": "Call for the latest price list and offers.",
+  "price": "₹1.20 Cr", "price_note": "Call for the full price list and offers.",
   "cover": "ashiyana-gate", "cover_alt": "Entrance gate of Ashiyana Greens Phase-II, Aligarh",
   "gallery": [("ashiyana-gate", "Entrance gate"), ("ashiyana-aerial", "Aerial view of the layout")],
   "card": [("Config", "4 Bed"), ("Type", "Duplex"), ("Layout", "Gated")],
@@ -385,7 +385,7 @@ HOME_FAQS = [
  ("Where are your projects located?", "Al Bilal Heights is on the Baraula Bypass, Cosmos Heights is in the heart of Aligarh, Ashiyana Greens Phase-II is in Chilkora near Rainbow III, SkyView is near Monarch Apartment on the Delhi Bypass Road, Aligarh Luxury Apartment is on Manzoorgarhi Road opposite Palm Green Duplex, and Aster Villas is on the Delhi Bypass Road near Manjoor Garhi, all in Aligarh."),
  ("What kind of homes do you offer?", "Spacious 4 BHK apartments at Al Bilal Heights and Cosmos Heights, 4-bedroom duplex homes at Ashiyana Greens Phase-II, 3 & 4 BHK flats at SkyView and Aligarh Luxury Apartment, and luxury villas of about 200 sq yards at Aster Villas. We can also help you find plots."),
  ("How do I book a site visit?", "Fill in the enquiry form, message us on WhatsApp or call +91 95574 02520 or +91 78955 41126. We'll schedule a visit at a time that suits you."),
- ("How can I get prices and brochures?", "Prices depend on the unit and floor, so contact us for the latest price list. Brochures are available to download on the project pages, or we can send them on WhatsApp."),
+ ("How much do your homes cost?", "Starting prices: SkyView from ₹48 Lakh, Aligarh Luxury Apartment from ₹50 Lakh, Al Bilal Heights from ₹65 Lakh, Cosmos Heights from ₹70 Lakh, Aster Villas from ₹1 Cr and Ashiyana Greens duplexes at ₹1.20 Cr. Prices depend on the unit and floor, so contact us for the full price list. Brochures are available to download on the project pages, or we can send them on WhatsApp."),
  ("Do you help property investors?", "Yes. Our investment advisory service gives tailored insights so you can make informed, profitable real estate decisions."),
  ("Where is your office?", ADDRESS + ". You're welcome to visit us."),
 ]
@@ -790,7 +790,7 @@ def detail(p):
     </div>
     <aside class="side">
       <div class="price-card">
-        <div class="top"><small>Price</small><b>{e(p["price"])}</b><p>{e(p["price_note"])}</p></div>
+        <div class="top"><small>Starting price</small><b>{e(p["price"])}</b><p>{e(p["price_note"])}</p></div>
         <div class="acts">
           <a class="btn btn--block" href="tel:{PHONE1_T}">{I["phone"]} Call now</a>
           <a class="btn btn--wa btn--block" href="https://wa.me/917895541126?text={html.escape('Hello Qasswa Buildtech, I am interested in ' + p['name'] + '.').replace(' ', '%20')}" target="_blank" rel="noopener">{I["wa"]} WhatsApp</a>
