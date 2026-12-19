@@ -486,7 +486,7 @@ def page_hero(crumb, label, title_html, lead, bg, bg_alt):
 </section>'''
 
 # ---------------------------------------------------------------- layout
-def layout(path, title, desc, main, active=None, og="cosmos-heights.jpg", ld=None, hero=False):
+def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, hero=False):
     url = SITE + path
     full = title if "Qasswa" in title else f"{title} | Qasswa Buildtech"
     def navitem(t, h):
@@ -683,9 +683,9 @@ home = f'''<section class="hero" aria-label="Featured projects">
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQS]}
 pages = {}
-pages["/"] = ("Qasswa Buildtech | 4 BHK Apartments & Duplex Homes in Aligarh",
-  "Qasswa Buildtech is an Aligarh real estate company offering 4 BHK apartments and duplex homes: Al Bilal Heights, Cosmos Heights and Ashiyana Greens Phase-II. Book a site visit today.",
-  home, "Home", "cosmos-heights.jpg", None, True)
+pages["/"] = ("Qasswa Buildtech | Trusted Real Estate Company in Aligarh",
+  "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh, offering quality apartments, villas, duplex homes and plots. Explore our projects and book a site visit.",
+  home, "Home", "og-share.jpg", None, True)
 
 # ---------------------------------------------------------------- PROJECTS INDEX
 pidx = page_hero("Projects", "Residential projects", "Our <em>signature</em> projects.",
@@ -855,7 +855,7 @@ about = page_hero("About", "About us", "Your trusted real estate <em>partner.</e
   </div>
 </section>
 @@IGABOUT@@'''
-pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh. Learn about our story, vision, mission and values.", about, "About", "cosmos-heights.jpg", None, False)
+pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh. Learn about our story, vision, mission and values.", about, "About", "og-share.jpg", None, False)
 
 # ---------------------------------------------------------------- SERVICES
 SVC_LONG = [
@@ -878,7 +878,7 @@ services = page_hero("Services", "Our services", "Everything you need to buy, se
   </div>
 </section>
 '''
-pages["/services/"] = ("Real Estate Services in Aligarh", "Property marketing and sales, site visits, residential development and investment advisory in Aligarh from Qasswa Buildtech.", services, "Services", "cosmos-heights.jpg", None, False)
+pages["/services/"] = ("Real Estate Services in Aligarh", "Property marketing and sales, site visits, residential development and investment advisory in Aligarh from Qasswa Buildtech.", services, "Services", "og-share.jpg", None, False)
 
 # ---------------------------------------------------------------- CONTACT
 contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.</em>",
@@ -894,7 +894,7 @@ contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.
     <div>{faq_list(HOME_FAQS)}</div>
   </div>
 </section>'''
-pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "cosmos-heights.jpg", [faq_ld], False)
+pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "og-share.jpg", [faq_ld], False)
 
 
 IG_TILES = [("ig-al-bilal-book","Al Bilal Heights"),("ig-cosmos","Cosmos Heights"),("ig-aster-villas","Aster Villas launch"),("ig-types","Types of real estate"),
