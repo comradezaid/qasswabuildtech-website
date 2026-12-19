@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "28"
+VER = "29"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -392,7 +392,7 @@ HOME_FAQS = [
 ORG = {
  "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": SITE + "/#org",
  "name": "Qasswa Buildtech Pvt. Ltd.", "slogan": "Client Focused. Results Driven.",
- "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/cosmos-heights.jpg",
+ "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/og-share.jpg",
  "telephone": ["+91-9557402520", "+91-7895541126"], "email": EMAIL,
  "address": {"@type": "PostalAddress", "streetAddress": "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road",
              "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "postalCode": "202001", "addressCountry": "IN"},
@@ -514,7 +514,7 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0b09">
 <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
-<link rel="preload" href="/assets/fonts/Manrope-2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/CormorantGaramond-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Manrope-2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/CormorantGaramond-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/style.css?v={VER}">
 <script>document.documentElement.classList.add("js")</script>
@@ -590,7 +590,7 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
 def fdate(d): return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
 def bcard(b, h="h3", d=""):
     return f'''<a class="bcard rv {d}" href="/blog/{b["slug"]}/" data-tags="{b["category"].lower().replace(" ", "-")}">
-  <div class="bcard-img">{img(b["cover"], b["cover_alt"], "(max-width:660px) 100vw,(max-width:1020px) 50vw,33vw")}<span class="chip">{e(b["category"])}</span></div>
+  <div class="bcard-img">{img("bc-" + b["slug"], b["title"], "(max-width:660px) 100vw,(max-width:1020px) 50vw,33vw")}<span class="chip">{e(b["category"])}</span></div>
   <div class="bcard-body"><div class="bmeta"><time datetime="{b["date"]}">{fdate(b["date"])}</time><span>{b["read"]} min read</span></div>
   <{h}>{e(b["title"])}</{h}><p>{e(b["excerpt"])}</p><span class="go">Read article {I["arrow"]}</span></div>
 </a>'''
@@ -625,10 +625,10 @@ home = f'''<section class="hero" aria-label="Featured projects">
   <div class="slides">{slides}</div>
   <div class="hero-in"><div class="wrap">
     <span class="kicker">Qasswa Buildtech · Aligarh</span>
-    <h1><span class="ln"><span>Homes that</span></span><span class="ln"><span>rise above</span></span><span class="ln"><span>the <em>ordinary.</em></span></span></h1>
+    <h1><span class="ln"><span>Aligarh's trusted</span></span><span class="ln"><span>real estate</span></span><span class="ln"><span><em>partner.</em></span></span></h1>
     <div class="hero-row">
       <div>
-        <p class="lead">Luxury 3 &amp; 4 BHK apartments and duplex homes in Aligarh, from developers we trust and with honest guidance at every step.</p>
+        <p class="lead">3 &amp; 4 BHK apartments, duplex homes and villas from ₹48 Lakh, across six ongoing projects, with honest guidance at every step.</p>
         <div class="btns"><a class="btn" href="/projects/">Explore projects {I["arrow"]}</a><a class="btn btn--ghost-l" href="/contact/" data-enquire="">Book a site visit</a></div>
       </div>
       <a class="scroll-cue" href="#main-next" aria-label="Scroll down"><span>Scroll</span><i></i></a>
@@ -693,8 +693,8 @@ home = f'''<section class="hero" aria-label="Featured projects">
     <div class="stats">
       <div class="stat rv"><b><span data-count="{len(PROJECTS)}">{len(PROJECTS)}</span></b><span>Ongoing residential projects</span></div>
       <div class="stat rv d1"><b><span data-count="90">90</span><sup>%</sup></b><span>Built at Al Bilal Heights</span></div>
-      <div class="stat rv d2"><b><span data-count="4">4</span><sup>BHK</sup></b><span>Spacious family homes</span></div>
-      <div class="stat rv d3"><b><span data-count="3">3</span><sup>tier</sup></b><span>Security at Al Bilal Heights</span></div>
+      <div class="stat rv d2"><b><sup class="pre">₹</sup><span data-count="48">48</span><sup>L</sup></b><span>Homes starting from</span></div>
+      <div class="stat rv d3"><b><span data-count="33">33</span></b><span>Luxury villas planned at Aster Villas</span></div>
     </div>
   </div>
 </section>
@@ -854,10 +854,10 @@ for p in PROJECTS:
 
 # ---------------------------------------------------------------- ABOUT
 about = page_hero("About", "About us", "Your trusted real estate <em>partner.</em>",
-  "Client focused. Results driven. A professionally managed real estate company in Aligarh, helping families find quality homes.", "about-meeting", "Property advisors meeting clients") + f'''
+  "Client focused. Results driven. A professionally managed real estate company in Aligarh, helping families find quality homes.", "al-bilal-street", "Al Bilal Heights, Baraula Bypass") + f'''
 <section class="sec">
   <div class="wrap split">
-    <div class="rv">{img("about-meeting", "Qasswa Buildtech property advisors in a client meeting", "(max-width:900px) 100vw, 50vw", cls="img-rv")}</div>
+    <div class="rv">{img("cosmos-card", "Cosmos Heights, one of the projects Qasswa Buildtech promotes in Aligarh", "(max-width:900px) 100vw, 50vw", cls="img-rv")}</div>
     <div class="prose rv d1">
       <span class="label">Our story</span>
       <h2>Built on trust, <em>transparency</em> and care.</h2>
@@ -888,13 +888,14 @@ pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a professionally 
 
 # ---------------------------------------------------------------- SERVICES
 SVC_LONG = [
- ("Real estate marketing & sales", "Unlock the full potential of your property with Qasswa Buildtech's specialised marketing and sales strategies. Our efficient team carries out thorough market research, crafts compelling campaigns and targets the right buyers to get the best results for our clients."),
- ("Property selection & viewing", "Explore a diverse portfolio of properties with ease. Benefit from convenient scheduling for site visits and expert advice on property suitability, making your selection process smooth and stress-free."),
- ("Residential real estate development", "We develop residential real estate projects through strategic partnerships, with end-to-end solutions for seamless execution. Our expertise covers project conceptualisation, planning, construction and marketing, all tailored to the needs of our investors and clients, with a focus on quality, innovation and sustainability."),
- ("Real estate investment advisory", "Maximise returns and minimise risk with our expert advice. Our team provides tailored insights to help you make informed real estate investment decisions, so your investments are sound and profitable."),
+ ("Helping you choose the right home", "Tell us your budget, family size and preferred area. We shortlist from our six ongoing projects, from 3 BHK flats at ₹48 Lakh to 4-bedroom duplexes at ₹1.20 Cr, and explain the trade-offs honestly: size, floor, location, approval status and possession."),
+ ("Site visits, arranged for you", "We book a time that suits you, meet you at the site and walk you through the building, the floor plans and the neighbourhood, so you can see the real thing before you decide."),
+ ("Prices, brochures and paperwork", "We send current price lists, brochures and payment plans on WhatsApp, explain covered, super and carpet area, and help you check approvals and documents before you pay a booking amount."),
+ ("Marketing for developers", "As promoter for SkyView, Aligarh Luxury Apartment, Cosmos Heights, Ashiyana Greens and Aster Villas, we market projects to serious buyers and manage enquiries and site visits from first call to booking."),
+ ("Partnership and investment", "We invest alongside developers we trust. At Al Bilal Heights, now about 90% complete, Qasswa Buildtech is a partner and investor, and we advise clients who want to buy property as an investment."),
 ]
 services = page_hero("Services", "Our services", "Everything you need to buy, sell or <em>invest.</em>",
-  "Our marketing strategies and in-depth market studies give your property maximum exposure, and our advisors help you choose with confidence.", "about-meeting", "Real estate advisory meeting") + f'''
+  "From your first call to the day you get the keys: shortlisting, site visits, prices, paperwork and honest advice.", "sky-day", "SkyView, Aligarh") + f'''
 <section class="sec">
   <div class="wrap">
     {"".join(f'<div class="svc-row rv"><span class="n">0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(SVC_LONG))}
@@ -977,7 +978,7 @@ blog_idx = page_hero("Blog", "Insights & guides", "The Qasswa <em>journal.</em>"
 <section class="sec">
   <div class="wrap">
     <a class="bfeat rv" href="/blog/{feat["slug"]}/">
-      <div class="bfeat-img">{img(feat["cover"], feat["cover_alt"], "(max-width:900px) 100vw, 55vw")}</div>
+      <div class="bfeat-img">{img("bc-" + feat["slug"], feat["title"], "(max-width:900px) 100vw, 55vw")}</div>
       <div class="bfeat-body"><span class="label">Featured · {e(feat["category"])}</span><h2>{e(feat["title"])}</h2><p>{e(feat["excerpt"])}</p>
       <div class="bmeta"><time datetime="{feat["date"]}">{fdate(feat["date"])}</time><span>{feat["read"]} min read</span></div><span class="btn">Read article {I["arrow"]}</span></div>
     </a>
@@ -1024,7 +1025,7 @@ for i, b in enumerate(POSTS):
     <p class="lead">{e(b["excerpt"])}</p>
     <div class="bmeta"><span>By the Qasswa Buildtech team</span><time datetime="{b["date"]}">{fdate(b["date"])}</time><span>{b["read"]} min read</span></div>
     {f'<a class="ig-src" href="{IG}" target="_blank" rel="noopener">{I["ig"]} From our Instagram series, {b["ig"]}</a>' if b.get("ig") else ""}
-    <div class="art-cover{" art-cover--sq" if b.get("ig") else ""}">{img(b["cover"], b["cover_alt"], "(max-width:1100px) 100vw, 1100px", eager=True)}</div>
+    <div class="art-cover{" art-cover--sq" if b.get("ig") else ""}">{img(b["cover"] if b.get("ig") else "bc-" + b["slug"], b["cover_alt"] if b.get("ig") else b["title"], "(max-width:1100px) 100vw, 1100px", eager=True)}</div>
   </div>
 </header>
 <div class="sec art-wrap">
@@ -1045,9 +1046,9 @@ for i, b in enumerate(POSTS):
   </div>
 </section>'''
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["excerpt"],
-           "datePublished": b["date"], "image": f"{SITE}/assets/img/{b['cover']}-1080.webp", "url": share_url,
+           "datePublished": b["date"], "image": f"{SITE}/assets/img/bc-{b['slug']}.jpg", "url": share_url,
            "author": {"@type": "Organization", "name": "Qasswa Buildtech"}, "publisher": {"@id": SITE + "/#org"}}]
-    pages[f"/blog/{b['slug']}/"] = (b["title"], b["excerpt"], main, "Blog", b["cover"] + ".jpg", ld, False)
+    pages[f"/blog/{b['slug']}/"] = (b["title"], b["excerpt"], main, "Blog", "bc-" + b["slug"] + ".jpg", ld, False)
 
 # ---------------------------------------------------------------- write
 for path, (title, desc, body, active, og, ld, hero) in pages.items():
