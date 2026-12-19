@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "25"
+VER = "26"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -269,13 +269,13 @@ PROJECTS = [
   "overview": [
    "Al Bilal Heights is on the verge of completion: construction is around 90% complete. It's the project where Qasswa Buildtech is a partner and investor, not only a promoter.",
    "If an affluent lifestyle without compromising on space is your priority, Al Bilal Heights is the home for you. The elevation and grandeur make a strong first impression, and the spacious layout and thoughtfully planned features impress you further.",
-   "It's an aesthetically designed gated community of 2-side open apartments with uninterrupted views, with only 10 apartments per floor, a grand entrance lobby, a high-speed lift and 3-tier security. It gives you the best of both worlds: Greater Aligarh and a grand new lifestyle.",
+   "It's an aesthetically designed gated community of 2-side open apartments with uninterrupted views, with only 6 apartments per floor, a grand entrance lobby, a high-speed lift and 3-tier security. It gives you the best of both worlds: Greater Aligarh and a grand new lifestyle.",
   ],
-  "info": [("Project type", "Residential apartments"), ("Configuration", "4 BHK only"), ("Society", "Gated community, 10 apartments per floor"),
+  "info": [("Project type", "Residential apartments"), ("Configuration", "4 BHK only"), ("Society", "Gated community, 6 apartments per floor"),
            ("Construction", "About 90% complete"), ("Qasswa's role", "Partner & investor"), ("Location", "Baraula Bypass, Aligarh")],
   "amenities": [
    ("Comfort & convenience", [("lift", "High-speed lift"), ("door", "Grand entrance lobby"), ("store", "Supermarket"), ("bolt", "Gym"), ("sun", "2-side open apartments"), ("eye", "Uninterrupted views")]),
-   ("Safety & privacy", [("shield", "3-tier security"), ("gate", "Gated community"), ("building", "Only 10 apartments per floor")]),
+   ("Safety & privacy", [("shield", "3-tier security"), ("gate", "Gated community"), ("building", "Only 6 apartments per floor")]),
   ],
   "plans": [("al-bilal-floor-plan", "4 BHK floor plan", "2,050 sq ft covered · 2,250 sq ft super"), ("al-bilal-3d-plan", "4 BHK 3D layout", "4 bedrooms · 3 balconies")],
   "plan_note": "Al Bilal Heights now offers 4 BHK homes only. Each has 4 bedrooms, a drawing room, dining room, family lounge, kitchen, 4 toilets & washrooms, a store / dressing room and 3 balconies. Covered area 2,050 sq ft (approx.); super area 2,250 sq ft (approx.).",
@@ -534,7 +534,6 @@ def layout(path, title, desc, main, active=None, og="cosmos-heights.jpg", ld=Non
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <nav aria-label="Mobile">{dnav}</nav>
-  <div class="dproj">{dproj}</div>
   <div class="btns"><a class="btn btn--ghost-l" href="tel:{PHONE1_T}">{I["phone"]} Call</a><a class="btn" href="/contact/" data-enquire="">Enquire</a></div>
 </div>
 <main id="main">
@@ -613,24 +612,44 @@ home = f'''<section class="hero" aria-label="Featured projects">
         <p class="lead">Luxury 3 &amp; 4 BHK apartments and duplex homes in Aligarh, from developers we trust and with honest guidance at every step.</p>
         <div class="btns"><a class="btn" href="/projects/">Explore projects {I["arrow"]}</a><a class="btn btn--ghost-l" href="/contact/" data-enquire="">Book a site visit</a></div>
       </div>
-      <a class="scroll-cue" href="#find" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+      <a class="scroll-cue" href="#main-next" aria-label="Scroll down"><span>Scroll</span><i></i></a>
     </div>
     <div class="tabs-h" role="tablist" aria-label="Featured projects">{tabs}</div>
   </div></div>
 </section>
 
-<section class="finder-band" id="find" aria-label="Find your home">
+<section class="sec dark" id="main-next" aria-labelledby="sp-h">
   <div class="wrap">
-    <form class="finder rv">
-      <label><small>Project</small><select name="project"><option>Any project</option>{proj_opts}</select></label>
-      <label><small>Home type</small><select name="type"><option>4 BHK apartment</option><option>4-bedroom duplex</option><option>Villa</option><option>Plot</option><option>Not sure yet</option></select></label>
-      <label><small>Site visit date</small><input type="date" name="visit"></label>
-      <button class="btn" type="submit">{I["wa"]} Get details</button>
-    </form>
+    <div class="spot rv">
+      <div class="spot-media">{img("al-bilal-elevation", "Al Bilal Heights building", "(max-width:900px) 100vw, 55vw", cls="img-rv")}<span class="chip chip--gold"><span class="pulse"></span>90% complete</span></div>
+      <div class="spot-body">
+        <span class="label">Featured project · Our partnership</span>
+        <h2 id="sp-h">Al Bilal <em>Heights</em></h2>
+        <p>Our flagship project, where Qasswa Buildtech is a partner and investor. An aesthetically designed gated community on the Baraula Bypass, now on the verge of completion: 2-side open 4 BHK apartments with uninterrupted views, only 6 apartments per floor, a grand entrance lobby, a high-speed lift and 3-tier security.</p>
+        {progress_bar(P["al-bilal-heights"], "prog--dark")}
+        <div class="kv">
+          <div><small>Configuration</small><b>4 BHK</b></div>
+          <div><small>Covered area</small><b>2,050 sq ft</b></div>
+          <div><small>AMU campus</small><b>3 km</b></div>
+          <div><small>JNMC hospital</small><b>3.5 km</b></div>
+        </div>
+        <div class="btns"><a class="btn" href="/projects/al-bilal-heights/">View details {I["arrow"]}</a><a class="btn btn--ghost-l" href="/contact/" data-enquire="Al Bilal Heights">Enquire</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">{mq}</div></div>
+<section class="sec alt" aria-labelledby="pj-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label">Signature projects</span><h2 id="pj-h">Find your <em>next address.</em></h2></div>
+      <div>{arrow_link("/projects/", "View all projects")}</div>
+    </div>
+    <div class="pgrid pgrid--{len(PROJECTS)}" id="home-grid">{"".join(pcard(p, d=f"d{i}") for i, p in enumerate(PROJECTS))}</div>
+  </div>
+</section>
+
+
 
 <section class="sec" aria-labelledby="who-h">
   <div class="wrap">
@@ -660,88 +679,13 @@ home = f'''<section class="hero" aria-label="Featured projects">
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="pj-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="label">Signature projects</span><h2 id="pj-h">Find your <em>next address.</em></h2></div>
-      {filters_bar("home-grid")}
-    </div>
-    <div class="pgrid pgrid--{len(PROJECTS)}" id="home-grid">{"".join(pcard(p, d=f"d{i}") for i, p in enumerate(PROJECTS))}</div>
-    <div class="center" style="margin-top:48px">{arrow_link("/projects/", "View all projects")}</div>
-  </div>
-</section>
-
-<section class="sec dark" aria-labelledby="sp-h">
-  <div class="wrap">
-    <div class="spot rv">
-      <div class="spot-media">{img("al-bilal-elevation", "Al Bilal Heights building", "(max-width:900px) 100vw, 55vw", cls="img-rv")}<span class="chip chip--gold"><span class="pulse"></span>90% complete</span></div>
-      <div class="spot-body">
-        <span class="label">Featured project · Our partnership</span>
-        <h2 id="sp-h">Al Bilal <em>Heights</em></h2>
-        <p>Our flagship project, where Qasswa Buildtech is a partner and investor. An aesthetically designed gated community on the Baraula Bypass, now on the verge of completion: 2-side open 4 BHK apartments with uninterrupted views, only 10 apartments per floor, a grand entrance lobby, a high-speed lift and 3-tier security.</p>
-        {progress_bar(P["al-bilal-heights"], "prog--dark")}
-        <div class="kv">
-          <div><small>Configuration</small><b>4 BHK</b></div>
-          <div><small>Covered area</small><b>2,050 sq ft</b></div>
-          <div><small>AMU campus</small><b>3 km</b></div>
-          <div><small>JNMC hospital</small><b>3.5 km</b></div>
-        </div>
-        <div class="btns"><a class="btn" href="/projects/al-bilal-heights/">View details {I["arrow"]}</a><a class="btn btn--ghost-l" href="/contact/" data-enquire="Al Bilal Heights">Enquire</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec dark" style="padding-top:0" aria-labelledby="sv-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="label">Our expertise</span><h2 id="sv-h">Services built <em>around you.</em></h2></div>
-      <p>Whether you're buying, selling or investing, we take care of the details so the experience feels simple.</p>
-    </div>
-    <div class="scards">{"".join(f'<div class="scard rv d{i}"><span class="n">0{i+1}</span><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(SERVICES))}</div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="st-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="label">How it works</span><h2 id="st-h">From first call to <em>front door.</em></h2></div>
-      <p>A simple, transparent process. No pressure, no hidden surprises.</p>
-    </div>
-    <div class="steps">{"".join(f'<div class="step rv d{i}"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(STEPS))}</div>
-  </div>
-</section>
-
-<section class="sec alt" aria-labelledby="wy-h">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">Why Qasswa</span><h2 id="wy-h">Finding a home should feel <em>exciting.</em></h2></div>
-    <p>Choose us for quality, reliability and a genuine commitment to your satisfaction.</p></div>
-    <div class="vgrid">{"".join(f'<div class="vcard rv d{i}"><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(VALUES))}</div>
-  </div>
-</section>
-
-<section class="sec alt" aria-labelledby="bl-h">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">From our blog</span><h2 id="bl-h">Guides for <em>smarter buying.</em></h2></div>{arrow_link("/blog/", "All articles")}</div>
-    <div class="bgrid">{"".join(bcard(b, d=f"d{i}") for i, b in enumerate(POSTS[:3]))}</div>
-  </div>
-</section>
-@@IGSEC@@
-
-<section class="sec" aria-labelledby="fq-h">
-  <div class="wrap faq-grid">
-    <div class="rv"><span class="label">FAQs</span><h2 id="fq-h">Questions, <em>answered.</em></h2><p class="lead">Can't find what you're looking for? Call us on <a href="tel:{PHONE1_T}">{PHONE1}</a> or <a href="tel:{PHONE2_T}">{PHONE2}</a>, or send a WhatsApp message.</p></div>
-    <div class="rv d1">{faq_list(HOME_FAQS)}</div>
-  </div>
-</section>
-
-{contact_section()}'''
+'''
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQS]}
 pages = {}
 pages["/"] = ("Qasswa Buildtech | 4 BHK Apartments & Duplex Homes in Aligarh",
   "Qasswa Buildtech is an Aligarh real estate company offering 4 BHK apartments and duplex homes: Al Bilal Heights, Cosmos Heights and Ashiyana Greens Phase-II. Book a site visit today.",
-  home, "Home", "cosmos-heights.jpg", [faq_ld], True)
+  home, "Home", "cosmos-heights.jpg", None, True)
 
 # ---------------------------------------------------------------- PROJECTS INDEX
 pidx = page_hero("Projects", "Residential projects", "Our <em>signature</em> projects.",
@@ -752,8 +696,7 @@ pidx = page_hero("Projects", "Residential projects", "Our <em>signature</em> pro
     <div class="sec-head"><div><span class="label">{len(PROJECTS)} projects</span><h2>Explore by type.</h2></div>{filters_bar("all-grid")}</div>
     <div class="pgrid pgrid--{len(PROJECTS)}" id="all-grid">{"".join(pcard(p, "h2", f"d{i}") for i, p in enumerate(PROJECTS))}</div>
   </div>
-</section>
-{contact_section()}'''
+</section>'''
 pages["/projects/"] = ("Residential Projects in Aligarh", "Explore Qasswa Buildtech's ongoing residential projects in Aligarh: Al Bilal Heights, Cosmos Heights and Ashiyana Greens Phase-II. 4 BHK apartments and duplex homes.", pidx, "Projects", "al-bilal-elevation.jpg", None, False)
 
 # ---------------------------------------------------------------- PROJECT DETAIL
@@ -911,13 +854,7 @@ about = page_hero("About", "About us", "Your trusted real estate <em>partner.</e
     <div class="vgrid">{"".join(f'<div class="vcard rv d{i}"><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(VALUES))}</div>
   </div>
 </section>
-<section class="sec alt">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">Our projects</span><h2>Homes we're <em>proud</em> to offer.</h2></div>{arrow_link("/projects/", "All projects")}</div>
-    <div class="pgrid pgrid--{len(PROJECTS)}">{"".join(pcard(p, d=f"d{i}") for i, p in enumerate(PROJECTS))}</div>
-  </div>
-</section>
-{contact_section()}'''
+@@IGABOUT@@'''
 pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh. Learn about our story, vision, mission and values.", about, "About", "cosmos-heights.jpg", None, False)
 
 # ---------------------------------------------------------------- SERVICES
@@ -940,14 +877,7 @@ services = page_hero("Services", "Our services", "Everything you need to buy, se
     <div class="scards">{"".join(f'<div class="scard rv d{i}"><span class="n">0{i+1}</span><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, (t, d)) in enumerate(zip(["phone", "grid", "key", "hand"], STEPS)))}</div>
   </div>
 </section>
-<section class="sec alt">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">Why choose us</span><h2>Quality, reliability and <em>real commitment.</em></h2></div>
-    <p>Discovering your ideal home should be an exciting journey, not a daunting task. With Qasswa Buildtech you'll find comfort, quality and a wholesome lifestyle, with a transparent buying experience.</p></div>
-    <div class="vgrid">{"".join(f'<div class="vcard rv d{i}"><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(VALUES))}</div>
-  </div>
-</section>
-{contact_section()}'''
+'''
 pages["/services/"] = ("Real Estate Services in Aligarh", "Property marketing and sales, site visits, residential development and investment advisory in Aligarh from Qasswa Buildtech.", services, "Services", "cosmos-heights.jpg", None, False)
 
 # ---------------------------------------------------------------- CONTACT
@@ -964,7 +894,7 @@ contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.
     <div>{faq_list(HOME_FAQS)}</div>
   </div>
 </section>'''
-pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "cosmos-heights.jpg", None, False)
+pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "cosmos-heights.jpg", [faq_ld], False)
 
 
 IG_TILES = [("ig-al-bilal-book","Al Bilal Heights"),("ig-cosmos","Cosmos Heights"),("ig-aster-villas","Aster Villas launch"),("ig-types","Types of real estate"),
@@ -980,7 +910,7 @@ def ig_section(alt=False, items=None):
     <div class="igrid">{tiles}</div>
   </div>
 </section>'''
-_h = pages["/"]; pages["/"] = (_h[0], _h[1], _h[2].replace("@@IGSEC@@", ig_section(alt=False))) + tuple(_h[3:])
+_h = pages["/about/"]; pages["/about/"] = (_h[0], _h[1], _h[2].replace("@@IGABOUT@@", ig_section(alt=True))) + tuple(_h[3:])
 
 # ---------------------------------------------------------------- BLOG pages
 cats = []
@@ -1006,8 +936,7 @@ blog_idx = page_hero("Blog", "Insights & guides", "The Qasswa <em>journal.</em>"
     <div class="bgrid" id="blog-grid">{"".join(bcard(b, "h2", f"d{i%3}") for i, b in enumerate(POSTS))}</div>
   </div>
 </section>
-{ig_section(items=IG_EDU)}
-{contact_section()}'''
+'''
 pages["/blog/"] = ("Blog: Home-Buying Guides for Aligarh", "Guides from Qasswa Buildtech on buying, investing in and selling property in Aligarh: ADA approval, payment plans, area terms, site visit checklists and more.", blog_idx, "Blog", "blog-hero.jpg", None, False)
 
 def render_block(bl):
@@ -1061,8 +990,7 @@ for i, b in enumerate(POSTS):
     <div class="sec-head"><div><span class="label">Keep reading</span><h2 id="more-h">More <em>articles.</em></h2></div>{arrow_link("/blog/", "All articles")}</div>
     <div class="bgrid">{"".join(bcard(x, d=f"d{j}") for j, x in enumerate(more))}</div>
   </div>
-</section>
-{contact_section()}'''
+</section>'''
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["excerpt"],
            "datePublished": b["date"], "image": f"{SITE}/assets/img/{b['cover']}-1080.webp", "url": share_url,
            "author": {"@type": "Organization", "name": "Qasswa Buildtech"}, "publisher": {"@id": SITE + "/#org"}}]

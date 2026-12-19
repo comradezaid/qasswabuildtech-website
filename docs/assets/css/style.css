@@ -709,3 +709,11 @@ p{margin:0 0 1em}
 .prog small{font-size:.82rem;opacity:.7}
 .prog--dark{border-color:rgba(246,241,232,.16);background:rgba(246,241,232,.04);margin:20px 0}
 .prog--dark .prog-bar{background:rgba(246,241,232,.12)}
+/* home: swipeable project cards on phones, lighter intro */
+@media (max-width:660px){
+  #home-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:4px 18px 18px;scrollbar-width:none}
+  #home-grid::-webkit-scrollbar{display:none}
+  #home-grid>*{flex:0 0 84%;scroll-snap-align:center}
+  .intro .media-stack{display:none}
+}
+@media (max-width:660px){#home-grid .pcard-tags{flex-wrap:wrap;gap:6px;right:14px}#home-grid .pcard-tags .chip{font-size:.6rem;padding:5px 9px}}
