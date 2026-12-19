@@ -14,8 +14,8 @@ SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
 VER = "25"
 
-PHONE1, PHONE1_T = "+91 78955 41126", "+917895541126"
-PHONE2, PHONE2_T = "+91 95574 02520", "+919557402520"
+PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
+PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
 EMAIL = "info@qasswabuildtech.com"
 WA = "https://wa.me/917895541126?text=" + "Hello%20Qasswa%20Buildtech%2C%20I%27d%20like%20to%20know%20more%20about%20your%20projects."
 ADDRESS = "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road, Aligarh, U.P. 202001"
@@ -257,7 +257,7 @@ PROJECTS = [
   "tagline": "Premium 4 BHK residences in a gated society",
   "status": "Ongoing", "progress": 90, "role": "partner", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Baraula Bypass, Aligarh",
-  "developer": ("M/S Israili Builders & Developers (IBD)", "IBD", "Since its inception, M/S Israili Builders & Developers has delivered an array of projects in Aligarh and its suburbs, including Azra Gardenia, Golden Sands 1, Golden Sands 2 and Golden Castle Villas. Each project is designed after focused market research into buyers' needs, with a customer-centric approach, uncompromised quality and transparent practices."),
+  "developer": None,
   "price": "Price on request", "price_note": "Call for the latest price list and available floors.",
   "cover": "al-bilal-elevation", "cover_alt": "Al Bilal Heights residential building elevation on Baraula Bypass, Aligarh",
   "gallery": [("al-bilal-elevation", "Building elevation"), ("al-bilal-street", "View from the road"), ("al-bilal-living", "Living room (interior concept)"),
@@ -272,7 +272,7 @@ PROJECTS = [
    "It's an aesthetically designed gated community of 2-side open apartments with uninterrupted views, with only 10 apartments per floor, a grand entrance lobby, a high-speed lift and 3-tier security. It gives you the best of both worlds: Greater Aligarh and a grand new lifestyle.",
   ],
   "info": [("Project type", "Residential apartments"), ("Configuration", "4 BHK only"), ("Society", "Gated community, 10 apartments per floor"),
-           ("Construction", "About 90% complete"), ("Developer", "M/S Israili Builders & Developers"), ("Qasswa's role", "Partner & investor"), ("Location", "Baraula Bypass, Aligarh")],
+           ("Construction", "About 90% complete"), ("Qasswa's role", "Partner & investor"), ("Location", "Baraula Bypass, Aligarh")],
   "amenities": [
    ("Comfort & convenience", [("lift", "High-speed lift"), ("door", "Grand entrance lobby"), ("store", "Supermarket"), ("bolt", "Gym"), ("sun", "2-side open apartments"), ("eye", "Uninterrupted views")]),
    ("Safety & privacy", [("shield", "3-tier security"), ("gate", "Gated community"), ("building", "Only 10 apartments per floor")]),
@@ -295,7 +295,7 @@ PROJECTS = [
   "faqs": [
    ("How far along is construction?", "Al Bilal Heights is on the verge of completion. Construction is about 90% complete."),
    ("What configuration is available?", "4 BHK apartments only, with a covered area of about 2,050 sq ft and a super area of about 2,250 sq ft."),
-   ("Who is the developer, and what is Qasswa's role?", "The developer is M/S Israili Builders & Developers (IBD). Qasswa Buildtech is a partner and investor in Al Bilal Heights."),
+   ("What is Qasswa's role in Al Bilal Heights?", "Qasswa Buildtech is a partner and investor in Al Bilal Heights, and your point of contact for bookings and site visits."),
    ("Where exactly is Al Bilal Heights?", "On the Baraula Bypass in Aligarh, about 1 km from the Jamalpur vegetable market, 3 km from AMU, 3.5 km from JNMC and 6 km from the railway station."),
    ("Can I visit the site?", "Of course. Use the enquiry form or call us and we'll schedule a site visit at a time that suits you."),
   ],
@@ -383,7 +383,7 @@ STEPS = [
 HOME_FAQS = [
  ("Where are your projects located?", "Al Bilal Heights is on the Baraula Bypass, Cosmos Heights is in the heart of Aligarh, Ashiyana Greens Phase-II is in Chilkora near Rainbow III, SkyView is near Monarch Apartment on the Delhi Bypass Road, Aligarh Luxury Apartment is on Manzoorgarhi Road opposite Palm Green Duplex, and Aster Villas is on the Delhi Bypass Road near Manjoor Garhi, all in Aligarh."),
  ("What kind of homes do you offer?", "Spacious 4 BHK apartments at Al Bilal Heights and Cosmos Heights, 4-bedroom duplex homes at Ashiyana Greens Phase-II, 3 & 4 BHK flats at SkyView and Aligarh Luxury Apartment, and luxury villas of about 200 sq yards at Aster Villas. We can also help you find plots."),
- ("How do I book a site visit?", "Fill in the enquiry form, message us on WhatsApp or call +91 78955 41126. We'll schedule a visit at a time that suits you."),
+ ("How do I book a site visit?", "Fill in the enquiry form, message us on WhatsApp or call +91 95574 02520 or +91 78955 41126. We'll schedule a visit at a time that suits you."),
  ("How can I get prices and brochures?", "Prices depend on the unit and floor, so contact us for the latest price list. Brochures are available to download on the project pages, or we can send them on WhatsApp."),
  ("Do you help property investors?", "Yes. Our investment advisory service gives tailored insights so you can make informed, profitable real estate decisions."),
  ("Where is your office?", ADDRESS + ". You're welcome to visit us."),
@@ -392,7 +392,7 @@ ORG = {
  "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": SITE + "/#org",
  "name": "Qasswa Buildtech Pvt. Ltd.", "slogan": "Client Focused. Results Driven.",
  "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/cosmos-heights.jpg",
- "telephone": "+91-7895541126", "email": EMAIL,
+ "telephone": ["+91-9557402520", "+91-7895541126"], "email": EMAIL,
  "address": {"@type": "PostalAddress", "streetAddress": "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road",
              "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "postalCode": "202001", "addressCountry": "IN"},
  "areaServed": "Aligarh", "sameAs": [FB, IG],
@@ -453,7 +453,7 @@ def enquiry_form(fid, title="Book a site visit", sub="Share your details and we'
   </div>
   <p class="ferr" role="alert" aria-live="polite"></p>
   <button class="btn btn--block" type="submit">{I["wa"]} Send enquiry on WhatsApp</button>
-  <p class="fnote">Prefer to talk? Call <a href="tel:{PHONE1_T}">{PHONE1}</a></p>
+  <p class="fnote">Prefer to talk? Call <a href="tel:{PHONE1_T}">{PHONE1}</a> or <a href="tel:{PHONE2_T}">{PHONE2}</a></p>
 </form>'''
 
 def contact_section(project=""):
@@ -465,7 +465,7 @@ def contact_section(project=""):
       <p class="lead">Visit any of our projects with our team. We'll walk you through layouts, specifications and location, and answer every question honestly.</p>
       <ul class="clist">
         <li><a href="tel:{PHONE1_T}"><i>{I["phone"]}</i><div><small>Call us</small><b>{PHONE1}</b></div></a></li>
-        <li><a href="tel:{PHONE2_T}"><i>{I["phone"]}</i><div><small>Projects desk</small><b>{PHONE2}</b></div></a></li>
+        <li><a href="tel:{PHONE2_T}"><i>{I["phone"]}</i><div><small>Also call</small><b>{PHONE2}</b></div></a></li>
         <li><a href="mailto:{EMAIL}"><i>{I["mail"]}</i><div><small>Email</small><b>{EMAIL}</b></div></a></li>
         <li><div><i>{I["pin"]}</i><div><small>Office</small><b>{e(ADDRESS)}</b></div></div></li>
       </ul>
@@ -730,7 +730,7 @@ home = f'''<section class="hero" aria-label="Featured projects">
 
 <section class="sec" aria-labelledby="fq-h">
   <div class="wrap faq-grid">
-    <div class="rv"><span class="label">FAQs</span><h2 id="fq-h">Questions, <em>answered.</em></h2><p class="lead">Can't find what you're looking for? Call us on <a href="tel:{PHONE1_T}">{PHONE1}</a> or send a WhatsApp message.</p></div>
+    <div class="rv"><span class="label">FAQs</span><h2 id="fq-h">Questions, <em>answered.</em></h2><p class="lead">Can't find what you're looking for? Call us on <a href="tel:{PHONE1_T}">{PHONE1}</a> or <a href="tel:{PHONE2_T}">{PHONE2}</a>, or send a WhatsApp message.</p></div>
     <div class="rv d1">{faq_list(HOME_FAQS)}</div>
   </div>
 </section>
@@ -964,7 +964,7 @@ contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.
     <div>{faq_list(HOME_FAQS)}</div>
   </div>
 </section>'''
-pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "cosmos-heights.jpg", None, False)
+pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "cosmos-heights.jpg", None, False)
 
 
 IG_TILES = [("ig-al-bilal-book","Al Bilal Heights"),("ig-cosmos","Cosmos Heights"),("ig-aster-villas","Aster Villas launch"),("ig-types","Types of real estate"),
