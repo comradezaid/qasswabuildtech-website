@@ -31,12 +31,23 @@
   if (burger) burger.addEventListener("click", function () { setMenu(!body.classList.contains("menu-open")); });
   $$(".drawer a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
+  /* Visit-day pickers: next 21 days in Indian style */
+  $$("select[data-days]").forEach(function (sel) {
+    var d = new Date();
+    for (var i = 1; i <= 21; i++) {
+      d.setDate(d.getDate() + 1);
+      var t = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+      var o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o);
+    }
+  });
+
   /* Hero slideshow */
   var slides = $$(".slide"), tabs = $$(".tab-h"), cur = 0, timer = null, hero = $(".hero");
   function show(i) {
     if (!slides.length) return;
     cur = (i + slides.length) % slides.length;
     slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); });
+    [cur, (cur + 1) % slides.length].forEach(function (k) { var im = slides[k].querySelector("img[data-src]"); if (im) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-src"); im.removeAttribute("data-srcset"); } });
     tabs.forEach(function (t, k) {
       t.classList.remove("on"); t.setAttribute("aria-selected", k === cur ? "true" : "false");
       if (k === cur) { void t.offsetWidth; t.classList.add("on"); }

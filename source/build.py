@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "26"
+VER = "27"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -303,6 +303,7 @@ PROJECTS = [
  {
   "slug": "cosmos-heights", "name": "Cosmos Heights",
   "tagline": "Spacious 4 BHK residences by Silver Stone Developers",
+  "card_img": "cosmos-card", "hero_img": "cosmos-card",
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Aligarh", "developer": ("Silver Stone Developers", "SS", "The developer of Cosmos Heights, a residential project designed for families who value spacious living, elegant architecture and a greener environment."),
   "price": "Price on request", "price_note": "Call for the latest price list and offers.",
@@ -350,7 +351,7 @@ PROJECTS = [
   "plans": [], "plan_note": "", "specs": [], "specs_note": "",
   "location_text": "Ashiyana Greens Phase-II is in Chilkora, behind Iqra Boys School and near Rainbow III, Aligarh – 202002.",
   "nearby": [], "map_img": None, "map_q": "Chilkora, Aligarh",
-  "brochure": ("/assets/docs/Aashiana-Greens-Duplex-Brochure.pdf", "13.9 MB"),
+  "brochure": ("/assets/docs/Aashiana-Greens-Duplex-Brochure.pdf", "1.7 MB"),
   "faqs": [
    ("What type of homes are in Ashiyana Greens Phase-II?", "Modern duplex homes with 4 bedrooms, a drawing room, kitchen and balconies."),
    ("Where is the project located?", "In Chilkora, behind Iqra Boys School, near Rainbow III, Aligarh – 202002."),
@@ -448,7 +449,7 @@ def enquiry_form(fid, title="Book a site visit", sub="Share your details and we'
     <div class="fld"><input id="{fid}-n" name="name" autocomplete="name" placeholder=" " required><label for="{fid}-n">Your name</label></div>
     <div class="fld"><input id="{fid}-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><label for="{fid}-p">Phone number</label></div>
     <div class="fld fixed"><select id="{fid}-pr" name="project">{opts}</select><label for="{fid}-pr">Project</label><span class="caret">{I["down"]}</span></div>
-    <div class="fld fixed"><input id="{fid}-d" name="visit" type="date"><label for="{fid}-d">Preferred visit date</label></div>
+    <div class="fld fixed"><select id="{fid}-d" name="visit" data-days><option value="">Any day that suits you</option></select><label for="{fid}-d">Preferred visit day</label><span class="caret">{I["down"]}</span></div>
     <div class="fld full"><textarea id="{fid}-m" name="message" placeholder=" "></textarea><label for="{fid}-m">Message (optional)</label></div>
   </div>
   <p class="ferr" role="alert" aria-live="polite"></p>
@@ -488,7 +489,7 @@ def page_hero(crumb, label, title_html, lead, bg, bg_alt):
 # ---------------------------------------------------------------- layout
 def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, hero=False):
     url = SITE + path
-    full = title if "Qasswa" in title else f"{title} | Qasswa Buildtech"
+    full = title if ("Qasswa" in title or len(title) > 44) else f"{title} | Qasswa Buildtech"
     def navitem(t, h):
         cur = ' aria-current="page"' if active == t else ""
         if t == "Projects":
@@ -513,8 +514,8 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0b09">
 <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/assets/fonts/Manrope-2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/CormorantGaramond-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/style.css?v={VER}">
 <script>document.documentElement.classList.add("js")</script>
 {lds}
@@ -563,7 +564,7 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     </div>
     <p class="ftr-word" aria-hidden="true">Qasswa</p>
-    <div class="ftr-bot"><span>© <span id="year">2026</span> Qasswa Buildtech Pvt. Ltd. All rights reserved.</span><span>Client Focused. Results Driven.</span></div>
+    <div class="ftr-bot"><span>© <span id="year">2026</span> Qasswa Buildtech Pvt. Ltd. All rights reserved. · <a href="/privacy/">Privacy policy</a></span><span>Client Focused. Results Driven.</span></div>
   </div>
 </footer>
 <a class="fab" href="{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{I["wa"]}</a>
@@ -596,7 +597,8 @@ def bcard(b, h="h3", d=""):
 
 # ---------------------------------------------------------------- HOME
 HERO_SLIDES = [P["al-bilal-heights"], P["cosmos-heights"], P["ashiyana-greens"], P["skyview"], P["aligarh-luxury-apartment"]]
-slides = "".join(f'<div class="slide">{img(p["cover"], p["cover_alt"], "100vw", eager=(i == 0))}</div>' for i, p in enumerate(HERO_SLIDES))
+def _defer(h): return h.replace(' srcset="', ' data-srcset="').replace(' src="', ' data-src="')
+slides = "".join(f'<div class="slide">{img(p.get("hero_img", p["cover"]), p["cover_alt"], "100vw", eager=True) if i == 0 else _defer(img(p.get("hero_img", p["cover"]), p["cover_alt"], "100vw"))}</div>' for i, p in enumerate(HERO_SLIDES))
 tabs = "".join(f'<button class="tab-h" type="button" role="tab" aria-selected="false"><small>0{i+1} · {e(p["status"])}</small><b>{e(p["name"])}</b><span>{e(p["area_label"])}</span></button>' for i, p in enumerate(HERO_SLIDES))
 mq_items = ["4 BHK Residences", "Gated Communities", "Duplex Homes", "Site Visits on Request", "Aligarh", "Trusted Developers"]
 mq = "".join(f"<span>{e(t)}</span>" for t in mq_items * 2)
@@ -684,7 +686,7 @@ home = f'''<section class="hero" aria-label="Featured projects">
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQS]}
 pages = {}
 pages["/"] = ("Qasswa Buildtech | Trusted Real Estate Company in Aligarh",
-  "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh, offering quality apartments, villas, duplex homes and plots. Explore our projects and book a site visit.",
+  "Qasswa Buildtech is a trusted real estate company in Aligarh offering quality apartments, villas, duplex homes and plots. Book a site visit today.",
   home, "Home", "og-share.jpg", None, True)
 
 # ---------------------------------------------------------------- PROJECTS INDEX
@@ -697,7 +699,7 @@ pidx = page_hero("Projects", "Residential projects", "Our <em>signature</em> pro
     <div class="pgrid pgrid--{len(PROJECTS)}" id="all-grid">{"".join(pcard(p, "h2", f"d{i}") for i, p in enumerate(PROJECTS))}</div>
   </div>
 </section>'''
-pages["/projects/"] = ("Residential Projects in Aligarh", "Explore Qasswa Buildtech's ongoing residential projects in Aligarh: Al Bilal Heights, Cosmos Heights and Ashiyana Greens Phase-II. 4 BHK apartments and duplex homes.", pidx, "Projects", "al-bilal-elevation.jpg", None, False)
+pages["/projects/"] = ("Residential Projects in Aligarh", "Explore Qasswa Buildtech's 6 ongoing residential projects in Aligarh: 3 & 4 BHK apartments, duplex homes and villas, with photos and floor plans.", pidx, "Projects", "al-bilal-elevation.jpg", None, False)
 
 # ---------------------------------------------------------------- PROJECT DETAIL
 def detail(p):
@@ -720,8 +722,8 @@ def detail(p):
     if p["specs"]:
         groups = p["specs"] if isinstance(p["specs"][0][1], list) else [("", p["specs"])]
         sp = (f'<p>{e(p["specs_note"])}</p>' if p["specs_note"] else "") + "".join(
-            (f'<p class="sub">{e(g)}</p>' if g else "") + '<table class="info-t">' + "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows) + "</table>"
-            for g, rows in groups)
+            (f'<details class="acc"{" open" if gi == 0 else ""}><summary>{e(g)}<i aria-hidden="true"></i></summary>' if g else "") + '<table class="info-t">' + "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows) + "</table>" + ("</details>" if g else "")
+            for gi, (g, rows) in enumerate(groups))
         add("specifications", "Specifications", "Finishes and fittings", sp)
     if p.get("payment"):
         rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in p["payment"])
@@ -812,17 +814,25 @@ def detail(p):
     return main, ld
 
 OG = {"aster-villas": "aster-render-1.jpg", "skyview": "sky-day.jpg", "aligarh-luxury-apartment": "ala-day.jpg", "al-bilal-heights": "al-bilal-elevation.jpg", "cosmos-heights": "cosmos-heights.jpg", "ashiyana-greens": "ashiyana-gate.jpg"}
+STITLE = {
+ "al-bilal-heights": "Al Bilal Heights: 4 BHK Apartments in Aligarh",
+ "cosmos-heights": "Cosmos Heights: 4 BHK Apartments in Aligarh",
+ "ashiyana-greens": "Ashiyana Greens Phase-II: Duplex Homes, Aligarh",
+ "skyview": "SkyView: 3 & 4 BHK Apartments in Aligarh",
+ "aligarh-luxury-apartment": "Aligarh Luxury Apartment: 3 & 4 BHK Flats",
+ "aster-villas": "Aster Villas: 4-Bedroom Villas in Aligarh",
+}
 DESC = {
- "aster-villas": "Aster Villas: a new launch of 33 double-storey luxury villas (about 200 sq yards each) on Delhi Bypass Road, Manjoor Garhi, Aligarh, with 4 bedrooms, parking, lawns and a terrace.",
- "skyview": "SkyView by Five Star Infra Build: ADA-approved 3 & 4 BHK apartments (1,381–2,354 sq ft) near Monarch Apartment, Delhi Bypass Road, Aligarh, with two lifts, basement parking and CCTV security.",
- "aligarh-luxury-apartment": "Aligarh Luxury Apartment by Agile Builders & Developers: ADA-approved 3 & 4 BHK luxury flats (1,506–1,845 sq ft) on Manzoorgarhi Road, Aligarh, with lift, covered parking, CCTV and a mosque in the society.",
- "al-bilal-heights": "Al Bilal Heights, Aligarh: 4 BHK apartments (2,050 sq ft covered, 2,250 sq ft super) on Baraula Bypass, about 90% complete. Gated society, 10 flats per floor, 3-tier security. Qasswa Buildtech is partner & investor.",
- "cosmos-heights": "Cosmos Heights by Silver Stone Developers: spacious 4 BHK residences across 8 floors in Aligarh, with open balconies and modern planning. Download the brochure.",
- "ashiyana-greens": "Ashiyana Greens Phase-II: modern 4-bedroom duplex homes by Cicon Infrasolution in Chilkora, near Rainbow III, Aligarh. View the gallery and download the brochure.",
+ "al-bilal-heights": "Al Bilal Heights, Baraula Bypass, Aligarh: 4 BHK apartments (2,050 sq ft), 6 per floor, gated with 3-tier security. About 90% complete.",
+ "cosmos-heights": "Cosmos Heights, Aligarh: spacious 4 BHK apartments across 8 floors by Silver Stone Developers. View photos and download the brochure.",
+ "ashiyana-greens": "Ashiyana Greens Phase-II, Chilkora, Aligarh: modern 4-bedroom duplex homes in a gated layout. View photos and download the brochure.",
+ "skyview": "SkyView, Aligarh: ADA-approved 3 & 4 BHK apartments (1,381–2,354 sq ft) with 7 layouts. See floor plans, amenities and location.",
+ "aligarh-luxury-apartment": "Aligarh Luxury Apartment, Manzoorgarhi Road: ADA-approved 3 & 4 BHK flats (1,506–1,845 sq ft). Floor plans and payment plan.",
+ "aster-villas": "Aster Villas, Delhi Bypass Road, Aligarh: 33 double-storey 4-bedroom villas on about 200 sq yard plots. See plans and layout.",
 }
 for p in PROJECTS:
     m, ld = detail(p)
-    pages[f"/projects/{p['slug']}/"] = (f"{p['name']} | {p['tagline']}", DESC[p["slug"]], m, "Projects", OG[p["slug"]], ld, False)
+    pages[f"/projects/{p['slug']}/"] = (STITLE[p["slug"]], DESC[p["slug"]], m, "Projects", OG[p["slug"]], ld, False)
 
 # ---------------------------------------------------------------- ABOUT
 about = page_hero("About", "About us", "Your trusted real estate <em>partner.</em>",
@@ -895,6 +905,30 @@ contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.
   </div>
 </section>'''
 pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "og-share.jpg", [faq_ld], False)
+
+# ---------------------------------------------------------------- PRIVACY
+privacy = page_hero("Privacy policy", "Legal", "Privacy <em>policy.</em>",
+  "How Qasswa Buildtech uses the details you share with us.", "about-meeting", "Office") + f'''
+<section class="sec">
+  <div class="wrap" style="max-width:820px">
+    <div class="prose">
+      <p><b>Last updated: December 2026</b></p>
+      <h2>What we collect</h2>
+      <p>When you send an enquiry, the form opens WhatsApp with a message containing the details you typed: your name, phone number, the project you are interested in, a preferred visit day and your message. Nothing is sent until you press send in WhatsApp. If you call or email us, we receive your phone number or email address.</p>
+      <h2>How we use it</h2>
+      <p>We use your details only to reply to your enquiry: to share prices, brochures and availability, and to arrange site visits. We may share your enquiry with the developer of the project you asked about, so they can help with your booking. We do not sell your details.</p>
+      <h2>How long we keep it</h2>
+      <p>We keep enquiry details for as long as we are in touch about a property, and delete them when you ask us to.</p>
+      <h2>Cookies and tracking</h2>
+      <p>This website does not use advertising cookies. Maps on project and contact pages are provided by Google Maps and follow Google's own privacy policy.</p>
+      <h2>Your choices</h2>
+      <p>To see, correct or delete the details we hold about you, contact us at <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{PHONE1_T}">{PHONE1}</a>.</p>
+      <h2>Contact</h2>
+      <p>Qasswa Buildtech Pvt. Ltd., {e(ADDRESS)}.</p>
+    </div>
+  </div>
+</section>'''
+pages["/privacy/"] = ("Privacy Policy", "How Qasswa Buildtech collects and uses the details you share through enquiries, calls and WhatsApp.", privacy, None, "og-share.jpg", None, False)
 
 
 IG_TILES = [("ig-al-bilal-book","Al Bilal Heights"),("ig-cosmos","Cosmos Heights"),("ig-aster-villas","Aster Villas launch"),("ig-types","Types of real estate"),

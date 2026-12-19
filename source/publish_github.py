@@ -42,7 +42,16 @@ for line in open(os.path.join(SITE_DIR, "_redirects")).read().splitlines():
     if len(parts) < 3 or parts[2] != "301":
         continue
     src, dst = parts[0], parts[1]
-    if "*" in src or src.endswith(".pdf"):
+    if "*" in src:
+        continue
+    if src.endswith(".pdf"):
+        # old brochure links: serve the same file at the old address
+        dst_file = os.path.join(docs, dst.lstrip("/"))
+        if os.path.exists(dst_file):
+            out = os.path.join(docs, src.lstrip("/"))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copyfile(dst_file, out)
+            made += 1
         continue
     path = src.strip("/")
     if not path:
