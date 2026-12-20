@@ -763,3 +763,9 @@ p{margin:0 0 1em}
   .hdr-hidden .tabsbar{top:var(--header)}
   .tabsbar ul{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 }
+.ifree{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--white)}
+.ifree b{display:block;font-family:var(--serif,inherit);font-size:1.35rem;font-weight:600;margin-bottom:12px}
+.ifree ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.ifree li{display:flex;gap:12px;align-items:center}
+.ifree li span{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#121110;color:#c9a15a;font-weight:800;font-size:.8rem}
+.ifree p{margin:0;color:var(--muted)}

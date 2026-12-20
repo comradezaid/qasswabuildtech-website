@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "32"
+VER = "33"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -99,7 +99,7 @@ PROJECTS = [
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Luxury apartments",
   "area_label": "Manzoorgarhi Road, Aligarh",
   "developer": ("Agile Builders & Developers", "AB", "Aligarh Luxury Apartment is the flagship project of Agile Builders & Developers, whose motto is to create value with quality construction. Their office is on Qila Road, Barola Bye Pass, Aligarh."),
-  "price": "₹50 Lakh", "price_note": "5% discount on full cash payment. Call for the full price list.",
+  "price": "₹50 Lakh", "price_note": "Interest-free instalments available. 5% discount on full cash payment. Call for the full price list.",
   "cover": "ala-night", "cover_alt": "Aligarh Luxury Apartment building at night, Manzoorgarhi Road, Aligarh",
   "card_img": "ala-day",
   "gallery": [("ala-night", "Night view"), ("ala-day", "Day view"), ("ala-bedroom", "Bedroom (interior concept)"), ("ala-kitchen", "Kitchen (interior concept)"),
@@ -153,7 +153,7 @@ PROJECTS = [
   "faqs": [
    ("What sizes are available at Aligarh Luxury Apartment?", "A 4 BHK of 1,845 sq ft and two 3 BHK layouts of 1,633 sq ft and 1,506 sq ft."),
    ("Is the project approved?", "Yes. Aligarh Luxury Apartment is approved by the Aligarh Development Authority (ADA)."),
-   ("What is the payment plan?", "30% at booking, then instalments of 10–15% every 2 months, and 5% at possession. There's a 5% discount on full cash payment; GST at 5% is extra."),
+   ("What is the payment plan?", "Interest-free instalments: 30% at booking, then instalments of 10–15% every 2 months, and 5% at possession. There's a 5% discount on full cash payment; GST at 5% is extra."),
    ("Is parking available?", "Yes. Covered parking for residents is provided on the ground floor."),
    ("Can I visit the site?", "Yes. Send an enquiry or call us and we'll arrange a visit to the site on Manzoorgarhi Road."),
   ],
@@ -164,7 +164,7 @@ PROJECTS = [
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Near Monarch Apartment, Aligarh",
   "developer": ("Five Star Infra Build", "5★", "Five Star Infra Build is not new to construction, with many completed projects in Aligarh: Square Tower and Landmark Mall on Marris Road, Great Shopping Mall on Ramghat Road, Silver Apartment, Urban Heights, Amir Nisha Tower, Azra Tower, Al Barah Tower, Shifat Residency and Shaheen Plaza. The group is also in the cold storage business. SkyView is its new residential venture."),
-  "price": "₹48 Lakh", "price_note": "Call for the full price list and available flats.",
+  "price": "₹48 Lakh", "price_note": "Interest-free instalments available. Call for the full price list and available flats.",
   "cover": "sky-night", "cover_alt": "SkyView apartment towers at night, near Monarch Apartment, Aligarh",
   "card_img": "sky-day",
   "gallery": [("sky-day", "SkyView elevation"), ("sky-night", "Night view"), ("sky-front", "Front view"), ("sky-street", "Street-level shops and entrance"),
@@ -223,7 +223,7 @@ PROJECTS = [
   "tagline": "33 luxury villas of about 200 sq yards",
   "status": "Ongoing", "tags": "ongoing duplex", "type": "Luxury villas",
   "area_label": "Delhi Bypass Road, Manjoor Garhi, Aligarh", "developer": None,
-  "price": "₹1 Cr", "price_note": "Call for the full price list and villa availability.",
+  "price": "₹1 Cr", "price_note": "Interest-free instalments available. Call for the full price list and villa availability.",
   "cover": "aster-render-1", "cover_alt": "Aster Villas: double-storey luxury villa elevation",
   "card_img": "aster-render-4",
   "gallery": [("aster-render-1", "Villa elevation"), ("aster-render-4", "Street view with private gate and parking"), ("aster-render-2", "First-floor sit-out balcony"),
@@ -259,7 +259,7 @@ PROJECTS = [
   "status": "Ongoing", "progress": 90, "role": "partner", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Baraula Bypass, Aligarh",
   "developer": None,
-  "price": "₹65 Lakh", "price_note": "Call for the full price list and available floors.",
+  "price": "₹65 Lakh", "price_note": "Interest-free instalments available. Call for the full price list and available floors.",
   "cover": "al-bilal-elevation", "cover_alt": "Al Bilal Heights residential building elevation on Baraula Bypass, Aligarh",
   "gallery": [("al-bilal-elevation", "Building elevation"), ("al-bilal-street", "View from the road"), ("al-bilal-living", "Living room (interior concept)"),
               ("al-bilal-bedroom", "Bedroom (interior concept)"), ("al-bilal-kitchen", "Modular kitchen (interior concept)"), ("al-bilal-living-2", "Lounge and dining (interior concept)"),
@@ -289,7 +289,7 @@ PROJECTS = [
   ],
   "specs_note": "As listed in the Al Bilal Heights brochure.",
   "location_text": "The Baraula Bypass area of Aligarh offers green surroundings and cleaner air, while staying close to the city's landmarks and well connected towards Khurja and Delhi. The site is near Aligarh Qila, Aligarh Muslim University and well-known schools such as Al Barkat School, Ayesha Tarin and Islamic Mission School.",
-  "nearby": [("store", "Vegetable market, Jamalpur", "1 km"), ("school", "Aligarh Muslim University", "3 km"), ("hospital", "JNMC Medical College & Hospital", "3.5 km"), ("train", "Aligarh railway station", "6 km")],
+  "nearby": [("store", "Vegetable market", "1 km"), ("school", "Aligarh Muslim University", "3 km"), ("hospital", "JNMC Medical College & Hospital", "3.5 km"), ("train", "Aligarh railway station", "6 km")],
   "map_img": ("al-bilal-location-map", "Site location key plan for Al Bilal Heights"),
   "map_q": "Baraula Bypass, Aligarh",
   "brochure": ("/assets/docs/Al-Bilal-Heights-Brochure.pdf", "0.9 MB"),
@@ -297,7 +297,7 @@ PROJECTS = [
    ("How far along is construction?", "Al Bilal Heights is on the verge of completion. Construction is about 90% complete."),
    ("What configuration is available?", "4 BHK apartments only, with a covered area of about 2,050 sq ft and a super area of about 2,250 sq ft."),
    ("What is Qasswa's role in Al Bilal Heights?", "Qasswa Buildtech is a partner and investor in Al Bilal Heights, and your point of contact for bookings and site visits."),
-   ("Where exactly is Al Bilal Heights?", "On the Baraula Bypass in Aligarh, about 1 km from the Jamalpur vegetable market, 3 km from AMU, 3.5 km from JNMC and 6 km from the railway station."),
+   ("Where exactly is Al Bilal Heights?", "On the Baraula Bypass in Aligarh, about 1 km from the vegetable market, 3 km from AMU, 3.5 km from JNMC and 6 km from the railway station."),
    ("Can I visit the site?", "Of course. Use the enquiry form or call us and we'll schedule a site visit at a time that suits you."),
   ],
  },
@@ -307,7 +307,7 @@ PROJECTS = [
   "card_img": "cosmos-card", "hero_img": "cosmos-card",
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Aligarh", "developer": ("Silver Stone Developers", "SS", "The developer of Cosmos Heights, a residential project designed for families who value spacious living, elegant architecture and a greener environment."),
-  "price": "₹70 Lakh", "price_note": "Call for the full price list and offers.",
+  "price": "₹70 Lakh", "price_note": "Interest-free instalments available. Call for the full price list and offers.",
   "cover": "cosmos-heights", "cover_alt": "Cosmos Heights 8-floor residential tower in Aligarh",
   "gallery": [("cosmos-card", "Cosmos Heights elevation")],
   "card": [("Config", "4 BHK"), ("Floors", "8"), ("Type", "Apartments")],
@@ -326,7 +326,7 @@ PROJECTS = [
   "faqs": [
    ("Who is the developer of Cosmos Heights?", "Cosmos Heights is developed by Silver Stone Developers and promoted by Qasswa Buildtech."),
    ("What homes are available?", "Spacious 4 BHK residences with open balconies, in a building of 8 floors."),
-   ("Can I download the brochure?", "Yes. Use the Download brochure button on this page, or ask us on WhatsApp and we'll send it to you."),
+   ("Can I get the brochure?", "Yes. Ask us on WhatsApp or call us and we'll send it to you."),
    ("Can I visit the site?", "Yes. Send an enquiry or call us and we'll arrange a site visit at a convenient time."),
   ],
  },
@@ -335,7 +335,7 @@ PROJECTS = [
   "tagline": "Modern 4-bedroom duplex homes in Chilkora",
   "status": "Ongoing", "tags": "ongoing duplex", "type": "Duplex homes",
   "area_label": "Chilkora, near Rainbow III, Aligarh", "developer": ("Cicon Infrasolution Pvt. Ltd.", "CI", "The developer of Ashiyana Greens Phase-II, offering thoughtfully planned duplex homes with modern specifications in Aligarh."),
-  "price": "₹1.20 Cr", "price_note": "Call for the full price list and offers.",
+  "price": "₹1.20 Cr", "price_note": "Interest-free instalments available. Call for the full price list and offers.",
   "cover": "ashiyana-gate", "cover_alt": "Entrance gate of Ashiyana Greens Phase-II, Aligarh",
   "gallery": [("ashiyana-gate", "Entrance gate"), ("ashiyana-aerial", "Aerial view of the layout")],
   "card": [("Config", "4 Bed"), ("Type", "Duplex"), ("Layout", "Gated")],
@@ -387,6 +387,7 @@ HOME_FAQS = [
  ("What kind of homes do you offer?", "Spacious 4 BHK apartments at Al Bilal Heights and Cosmos Heights, 4-bedroom duplex homes at Ashiyana Greens Phase-II, 3 & 4 BHK flats at SkyView and Aligarh Luxury Apartment, and luxury villas of about 200 sq yards at Aster Villas. We can also help you find plots."),
  ("How do I book a site visit?", "Fill in the enquiry form, message us on WhatsApp or call +91 95574 02520 or +91 78955 41126. We'll schedule a visit at a time that suits you."),
  ("How much do your homes cost?", "Starting prices: SkyView from ₹48 Lakh, Aligarh Luxury Apartment from ₹50 Lakh, Al Bilal Heights from ₹65 Lakh, Cosmos Heights from ₹70 Lakh, Aster Villas from ₹1 Cr and Ashiyana Greens duplexes at ₹1.20 Cr. Prices depend on the unit and floor, so contact us for the full price list. Brochures are available to download on the project pages, or we can send them on WhatsApp."),
+ ("Do you offer instalments?", "Yes. Interest-free instalments are available: pay a down payment at booking, then monthly instalments until the project is complete. No interest is charged. Ask us for the exact schedule for your project."),
  ("Do you help property investors?", "Yes. Our investment advisory service gives tailored insights so you can make informed, profitable real estate decisions."),
  ("Where is your office?", ADDRESS + ". You're welcome to visit us."),
 ]
@@ -624,11 +625,11 @@ def reviews_section(alt=False):
 home = f'''<section class="hero" aria-label="Featured projects">
   <div class="slides">{slides}</div>
   <div class="hero-in"><div class="wrap">
-    <span class="kicker">Qasswa Buildtech · Aligarh</span>
+    <span class="kicker">Welcome to Qasswa Buildtech Pvt. Ltd.</span>
     <h1><span class="ln"><span>Aligarh's trusted</span></span><span class="ln"><span>real estate</span></span><span class="ln"><span><em>partner.</em></span></span></h1>
     <div class="hero-row">
       <div>
-        <p class="lead">3 &amp; 4 BHK apartments, duplex homes and villas from ₹48 Lakh, across six ongoing projects, with honest guidance at every step.</p>
+        <p class="lead">3 &amp; 4 BHK apartments, duplex homes and villas from ₹48 Lakh, across six ongoing projects, with honest guidance at every step. Interest-free instalments available.</p>
         <div class="btns"><a class="btn" href="/projects/">Explore projects {I["arrow"]}</a><a class="btn btn--ghost-l" href="/contact/" data-enquire="">Book a site visit</a></div>
       </div>
       <a class="scroll-cue" href="#main-next" aria-label="Scroll down"><span>Scroll</span><i></i></a>
@@ -746,7 +747,9 @@ def detail(p):
     if p.get("payment"):
         rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in p["payment"])
         notes = "".join(f"<li>{e(n)}</li>" for n in p.get("payment_notes", []))
-        add("payment-plan", "Payment plan", "Construction-linked instalments", f'<table class="info-t">{rows}</table><ul class="pay-notes">{notes}</ul>')
+        add("payment-plan", "Payment plan", "Interest-free instalments", f'<p><strong>No interest is charged on instalments.</strong> This project follows the schedule below from the brochure.</p><table class="info-t">{rows}</table><ul class="pay-notes">{notes}</ul>')
+    else:
+        add("payment-plan", "Payment plan", "Interest-free instalments", '<div class="ifree"><b>Interest-free instalments available</b><ol><li><span>1</span>Pay a down payment at booking.</li><li><span>2</span>Pay easy monthly instalments while the project is built.</li><li><span>3</span>Finish paying by completion. No interest, ever.</li></ol><p>Call or WhatsApp us for the exact amounts and schedule for your home.</p></div>')
     loc = f'<p>{e(p["location_text"])}</p>'
     if p["nearby"]:
         loc += '<div class="near">' + "".join(f'<div><span><i>{I[ic]}</i>{e(n)}</span><b>{e(d)}</b></div>' for ic, n, d in p["nearby"]) + "</div>"
@@ -773,7 +776,7 @@ def detail(p):
         gal = '<div class="gal">' + "".join(f'<a href="/assets/img/{n}-1080.webp" data-lb="g-{p["slug"]}" data-cap="{e(c)}">{img(n, p["name"] + " — " + c, "(max-width:700px) 100vw, 60vw" if i == 0 else "(max-width:700px) 50vw, 33vw", eager=(i == 0))}' + (f'<span class="more">{I["grid"]} View all {len(gl)}</span>' if i == len(gl) - 1 else "") + "</a>" for i, (n, c) in enumerate(gl)) + "</div>"
 
     br = ""
-    if p["brochure"]:
+    if False:
         br = f'<a class="btn btn--ghost-l btn--block" href="{p["brochure"][0]}" target="_blank" rel="noopener">{I["download"]} Brochure (PDF, {p["brochure"][1]})</a>'
     _i = PROJECTS.index(p); related = [PROJECTS[(_i + k) % len(PROJECTS)] for k in range(1, 4)]
     dev_meta = f'<span>{I["hand"]}by {e(p["developer"][0])}</span>' if p["developer"] else ""
@@ -834,8 +837,8 @@ STITLE = {
 }
 DESC = {
  "al-bilal-heights": "Al Bilal Heights, Baraula Bypass, Aligarh: 4 BHK apartments (2,050 sq ft), 6 per floor, gated with 3-tier security. About 90% complete.",
- "cosmos-heights": "Cosmos Heights, Aligarh: spacious 4 BHK apartments across 8 floors by Silver Stone Developers. View photos and download the brochure.",
- "ashiyana-greens": "Ashiyana Greens Phase-II, Chilkora, Aligarh: modern 4-bedroom duplex homes in a gated layout. View photos and download the brochure.",
+ "cosmos-heights": "Cosmos Heights, Aligarh: spacious 4 BHK apartments across 8 floors by Silver Stone Developers. View photos and book a site visit.",
+ "ashiyana-greens": "Ashiyana Greens Phase-II, Chilkora, Aligarh: modern 4-bedroom duplex homes in a gated layout. View photos and book a site visit.",
  "skyview": "SkyView, Aligarh: ADA-approved 3 & 4 BHK apartments (1,381–2,354 sq ft) with 7 layouts. See floor plans, amenities and location.",
  "aligarh-luxury-apartment": "Aligarh Luxury Apartment, Manzoorgarhi Road: ADA-approved 3 & 4 BHK flats (1,506–1,845 sq ft). Floor plans and payment plan.",
  "aster-villas": "Aster Villas, Delhi Bypass Road, Aligarh: 33 double-storey 4-bedroom villas on about 200 sq yard plots. See plans and layout.",
