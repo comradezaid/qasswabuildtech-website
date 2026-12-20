@@ -747,3 +747,11 @@ p{margin:0 0 1em}
 .pcard-over p{color:#f1ece2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .pcard-img::after{background:linear-gradient(180deg,rgba(12,11,9,.3) 0%,rgba(12,11,9,0) 26%,rgba(12,11,9,.15) 46%,rgba(12,11,9,.9) 100%)}
 .stat b sup.pre{margin:0 4px 0 0}
+
+/* long words (company names, emails) never run off the edge */
+.info-t td,.info-t th,.pd-snap b,.pd-snap div{overflow-wrap:anywhere;word-break:normal}
+.info-t{table-layout:fixed;width:100%}
+/* amenities: two per row on small phones */
+@media (max-width:440px){.amen{grid-template-columns:1fr 1fr;gap:8px}.amen>div{font-size:.8rem;padding:10px;gap:8px}.amen i{width:30px;height:30px}}
+/* slideshow project tabs are too cramped on phones */
+@media (max-width:660px){.hero .tabs-h{display:none}}

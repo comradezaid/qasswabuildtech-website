@@ -12,10 +12,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "29"
+VER = "30"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
+REVIEWS_URL = "https://share.google/4MzAjgniCwEslHEZk"
 EMAIL = "info@qasswabuildtech.com"
 WA = "https://wa.me/917895541126?text=" + "Hello%20Qasswa%20Buildtech%2C%20I%27d%20like%20to%20know%20more%20about%20your%20projects."
 ADDRESS = "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road, Aligarh, U.P. 202001"
@@ -302,13 +303,13 @@ PROJECTS = [
  },
  {
   "slug": "cosmos-heights", "name": "Cosmos Heights",
-  "tagline": "Spacious 4 BHK residences by Silver Stone Developers",
+  "tagline": "Spacious 4 BHK residences across 8 floors",
   "card_img": "cosmos-card", "hero_img": "cosmos-card",
   "status": "Ongoing", "tags": "ongoing apartment", "type": "Residential apartments",
   "area_label": "Aligarh", "developer": ("Silver Stone Developers", "SS", "The developer of Cosmos Heights, a residential project designed for families who value spacious living, elegant architecture and a greener environment."),
   "price": "₹70 Lakh", "price_note": "Call for the full price list and offers.",
   "cover": "cosmos-heights", "cover_alt": "Cosmos Heights 8-floor residential tower in Aligarh",
-  "gallery": [("cosmos-heights", "Cosmos Heights elevation")],
+  "gallery": [("cosmos-card", "Cosmos Heights elevation")],
   "card": [("Config", "4 BHK"), ("Floors", "8"), ("Type", "Apartments")],
   "snapshot": [("status", "Status", "Ongoing"), ("bed", "Configuration", "4 BHK"), ("building", "Building plan", "8 floors"),
                ("hand", "Developer", "Silver Stone Developers"), ("pin", "Location", "Aligarh")],
@@ -345,7 +346,7 @@ PROJECTS = [
    "Discover modern and spacious duplex homes at Ashiyana Greens Phase-II, located in Chilkora, near Rainbow III, Aligarh.",
    "Developed by Cicon Infrasolution Pvt. Ltd., the project offers thoughtfully planned homes with 4 bedrooms, a drawing room, kitchen, balconies and modern specifications. Experience comfortable living with Ashiyana Greens Phase-II.",
   ],
-  "info": [("Project type", "Duplex homes"), ("Configuration", "4 bedrooms, drawing room, kitchen, balconies"), ("Developer", "Cicon Infrasolution Pvt. Ltd."), ("Address", "Behind Iqra Boys School, near Rainbow III, Aligarh 202002"), ("Project email", "inambinrizwan@gmail.com"), ("Qasswa's role", "Promoter")],
+  "info": [("Project type", "Duplex homes"), ("Configuration", "4 bedrooms, drawing room, kitchen, balconies"), ("Developer", "Cicon Infrasolution Pvt. Ltd."), ("Address", "Behind Iqra Boys School, near Rainbow III, Aligarh 202002"), ("Qasswa's role", "Promoter")],
   "amenities": [("Living", [("bed", "4 bedrooms"), ("door", "Drawing room"), ("sun", "Balconies"), ("home", "Modern specifications")]),
                 ("Community", [("gate", "Gated entrance"), ("road", "Planned internal roads"), ("leaf", "Landscaped greens")])],
   "plans": [], "plan_note": "", "specs": [], "specs_note": "",
@@ -396,7 +397,7 @@ ORG = {
  "telephone": ["+91-9557402520", "+91-7895541126"], "email": EMAIL,
  "address": {"@type": "PostalAddress", "streetAddress": "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road",
              "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "postalCode": "202001", "addressCountry": "IN"},
- "areaServed": "Aligarh", "sameAs": [FB, IG],
+ "areaServed": "Aligarh", "sameAs": [FB, IG, REVIEWS_URL],
 }
 NAV = [("Home", "/"), ("About", "/about/"), ("Projects", "/projects/"), ("Services", "/services/"), ("Blog", "/blog/"), ("Contact", "/contact/")]
 
@@ -604,7 +605,6 @@ mq_items = ["4 BHK Residences", "Gated Communities", "Duplex Homes", "Site Visit
 mq = "".join(f"<span>{e(t)}</span>" for t in mq_items * 2)
 proj_opts = "".join(f"<option>{e(p['name'])}</option>" for p in PROJECTS)
 
-REVIEWS_URL = "https://share.google/4MzAjgniCwEslHEZk"
 REVIEWS = [
  ("Munaf S.", "Exceptional experience working with Qasswa Buildtech! They guided us with complete honesty and always suggested what was best for us instead of just making a sale. Their positive attitude and caring nature made the entire experience smooth and memorable. Highly recommend for anyone looking to invest or buy property in Aligarh."),
  ("Mohammad U.", "Really impressed with the team at Qasswa Buildtech. They are knowledgeable about Aligarh properties and genuinely take the time to understand what the client is looking for. The team was responsive, professional, and honest with their suggestions. The complete experience was smooth and comfortable. Highly recommended!"),
@@ -664,7 +664,7 @@ home = f'''<section class="hero" aria-label="Featured projects">
       <div><span class="label">Signature projects</span><h2 id="pj-h">Find your <em>next address.</em></h2></div>
       <div>{arrow_link("/projects/", "View all projects")}</div>
     </div>
-    <div class="pgrid pgrid--{len(PROJECTS)}" id="home-grid">{"".join(pcard(p, d=f"d{i}") for i, p in enumerate(PROJECTS))}</div>
+    <div class="pgrid pgrid--{len(PROJECTS)}" id="home-grid">{"".join(pcard(p, d=f"d{i}") if i < 2 else _defer(pcard(p, d=f"d{i}")) for i, p in enumerate(PROJECTS))}</div>
   </div>
 </section>
 
@@ -709,7 +709,7 @@ pages["/"] = ("Qasswa Buildtech | Trusted Real Estate Company in Aligarh",
 
 # ---------------------------------------------------------------- PROJECTS INDEX
 pidx = page_hero("Projects", "Residential projects", "Our <em>signature</em> projects.",
-  "Spacious 4 BHK apartments and duplex homes across Aligarh. Open any project to see its gallery, floor plans, specifications and location.",
+  "3 & 4 BHK apartments, duplex homes and villas across Aligarh, from ₹48 Lakh. Open any project to see its gallery, floor plans, specifications and location.",
   "al-bilal-elevation", "Al Bilal Heights") + f'''
 <section class="sec alt">
   <div class="wrap">
@@ -754,7 +754,8 @@ def detail(p):
         loc += f'<p class="sub">Location map</p><a href="/assets/img/{p["map_img"][0]}-1080.webp" data-lb="map-{p["slug"]}" data-cap="{e(p["map_img"][1])}" style="display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:20px">{img(p["map_img"][0], p["map_img"][1], "(max-width:1020px) 100vw, 760px")}</a>'
     if p["map_q"]:
         loc += f'<iframe class="map" title="Map of {e(p["map_q"])}" src="{gmap(p["map_q"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
-    add("location", "Location & commute", "The neighbourhood and nearby places", loc)
+    if p["nearby"] or p["map_img"] or p["map_q"]:
+        add("location", "Location & commute", "The neighbourhood and nearby places", loc)
     if p["developer"]:
         dn, ab, dd = p["developer"]
         add("developer", "About the developer", "Who is building your home", f'<div class="dev"><div class="dev-logo">{e(ab)}</div><div><h3>{e(dn)}</h3><p>{e(dd)} {"Qasswa Buildtech is a partner and investor in this project, and your point of contact." if p.get("role") == "partner" else "Qasswa Buildtech is the promoter and your point of contact for this project."}</p></div></div>')
@@ -853,7 +854,7 @@ for p in PROJECTS:
     pages[f"/projects/{p['slug']}/"] = (STITLE[p["slug"]], DESC[p["slug"]], m, "Projects", OG[p["slug"]], ld, False)
 
 # ---------------------------------------------------------------- ABOUT
-about = page_hero("About", "About us", "Your trusted real estate <em>partner.</em>",
+about = page_hero("About", "About us", "Built on trust, <em>one family at a time.</em>",
   "Client focused. Results driven. A professionally managed real estate company in Aligarh, helping families find quality homes.", "al-bilal-street", "Al Bilal Heights, Baraula Bypass") + f'''
 <section class="sec">
   <div class="wrap split">
@@ -874,12 +875,6 @@ about = page_hero("About", "About us", "Your trusted real estate <em>partner.</e
       <div class="vcard rv"><div class="ic">{I["eye"]}</div><h3>Our vision</h3><p>To become the most reputable and well-known real estate company in Aligarh and the surrounding regions, earning the trust and confidence of our clients by providing excellent services and exceeding their expectations.</p></div>
       <div class="vcard rv d1"><div class="ic">{I["compass"]}</div><h3>Our mission</h3><p>To passionately discover quality living spaces that give our customers the best living experience, and to maximise their satisfaction by making sure every home we offer is of the highest quality.</p></div>
     </div>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">Our values</span><h2>How we <em>work.</em></h2></div></div>
-    <div class="vgrid">{"".join(f'<div class="vcard rv d{i}"><div class="ic">{I[ic]}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(VALUES))}</div>
   </div>
 </section>
 {reviews_section()}
@@ -912,7 +907,7 @@ pages["/services/"] = ("Real Estate Services in Aligarh", "Property marketing an
 
 # ---------------------------------------------------------------- CONTACT
 contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.</em>",
-  "Call, WhatsApp or visit our office in Aligarh. We'll help you shortlist projects and arrange site visits at a time that suits you.", "cosmos-heights", "Cosmos Heights") + contact_section() + f'''
+  "Call, WhatsApp or visit our office in Aligarh. We'll help you shortlist projects and arrange site visits at a time that suits you.", "cosmos-card", "Cosmos Heights") + contact_section() + f'''
 <section class="sec--sm" style="background:var(--night)">
   <div class="wrap">
     <iframe class="map" style="height:440px;filter:grayscale(.2)" title="Map: Qasswa Buildtech office at Paragon Plaza, Anoopshahr Road, Aligarh" src="{OFFICE_MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -1058,7 +1053,7 @@ for path, (title, desc, body, active, og, ld, hero) in pages.items():
     print("wrote", out)
 
 nf = f'''<section class="nf"><div class="wrap"><p class="big">404</p><h1>This page has moved.</h1><p class="lead" style="margin:0 auto 32px">The page you were looking for doesn't exist. Explore our projects instead.</p><div class="btns" style="justify-content:center"><a class="btn" href="/projects/">View projects</a><a class="btn btn--ghost-l" href="/">Back to home</a></div></div></section>'''
-open(ROOT + "/404.html", "w").write(layout("/404.html", "Page not found", "Page not found.", nf).replace(f'<link rel="canonical" href="{SITE}/404.html">', '<meta name="robots" content="noindex">'))
+open(ROOT + "/404.html", "w").write(layout("/404.html", "Page not found", "This page has moved or no longer exists. Explore Qasswa Buildtech's residential projects in Aligarh instead.", nf).replace(f'<link rel="canonical" href="{SITE}/404.html">', '<meta name="robots" content="noindex">'))
 open(ROOT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(ROOT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-12-19</lastmod></url>\n" for p in pages) + "</urlset>\n")
 open(ROOT + "/_redirects", "w").write("""/about-me/          /about/        301

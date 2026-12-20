@@ -41,6 +41,15 @@
     }
   });
 
+  /* Images deferred until they come into view (e.g. swipeable project cards) */
+  (function () {
+    var imgs = $$("img[data-src]").filter(function (im) { return !im.closest(".slide"); });
+    function load(im) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; delete im.dataset.srcset; }
+    if (!("IntersectionObserver" in window)) { imgs.forEach(load); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { load(en.target); io.unobserve(en.target); } }); }, { rootMargin: "200px 200px" });
+    imgs.forEach(function (im) { io.observe(im); });
+  })();
+
   /* Hero slideshow */
   var slides = $$(".slide"), tabs = $$(".tab-h"), cur = 0, timer = null, hero = $(".hero");
   function show(i) {
