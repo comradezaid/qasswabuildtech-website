@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "31"
+VER = "32"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -759,15 +759,6 @@ def detail(p):
     if p["developer"]:
         dn, ab, dd = p["developer"]
         add("developer", "About the developer", "Who is building your home", f'<div class="dev"><div class="dev-logo">{e(ab)}</div><div><h3>{e(dn)}</h3><p>{e(dd)} {"Qasswa Buildtech is a partner and investor in this project, and your point of contact." if p.get("role") == "partner" else "Qasswa Buildtech is the promoter and your point of contact for this project."}</p></div></div>')
-    emi = f'''<div class="emi" data-emi>
-  <div>
-    <div class="rng"><div class="rng-h"><label for="amt-{p["slug"]}">Loan amount</label><output data-o="amt"></output></div><input id="amt-{p["slug"]}" type="range" name="amt" min="1000000" max="30000000" step="100000" value="8000000"></div>
-    <div class="rng"><div class="rng-h"><label for="rate-{p["slug"]}">Interest rate (p.a.)</label><output data-o="rate"></output></div><input id="rate-{p["slug"]}" type="range" name="rate" min="6" max="14" step="0.1" value="8.5"></div>
-    <div class="rng"><div class="rng-h"><label for="yrs-{p["slug"]}">Loan tenure</label><output data-o="yrs"></output></div><input id="yrs-{p["slug"]}" type="range" name="yrs" min="5" max="30" step="1" value="20"></div>
-  </div>
-  <div class="emi-out"><small>Monthly EMI</small><b data-o="emi">—</b><dl><div><dt>Total interest</dt><dd data-o="int"></dd></div><div><dt>Total payable</dt><dd data-o="tot"></dd></div></dl></div>
-</div><p class="emi-note">Indicative figures only. Actual EMI depends on your bank's terms.</p>'''
-    add("emi", "EMI calculator", "Plan your monthly budget", emi)
     add("faqs", "FAQs", "Common questions", faq_list(p["faqs"]))
 
     # gallery

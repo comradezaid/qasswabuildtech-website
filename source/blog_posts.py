@@ -87,7 +87,6 @@ POSTS = [
      "<strong>Are there other charges?</strong> Ask about parking, maintenance deposits, registry and stamp duty.",
      "<strong>Can your bank fund the instalments?</strong> If you're taking a home loan, check that your bank will disburse on this schedule.",
    ]),
-   ("note", "Every project page on our site has an EMI calculator, so you can estimate your monthly loan payments in seconds."),
   ],
  },
  {
@@ -218,15 +217,14 @@ IG_POSTS = [
   "body": [
    ("p", "Buying a home is one of the biggest decisions you'll make. Breaking it into clear steps makes it far less stressful. Here's the checklist from our Instagram series."),
    ("ol", [
-     "<strong>Decide on a budget.</strong> Work out what you can comfortably pay, including the down payment, EMIs, GST, registry and stamp duty. Get your finances ready and check your credit score early.",
+     "<strong>Decide on a budget.</strong> Work out what you can comfortably pay, including the booking amount, instalments, GST, registry and stamp duty. Get your funds ready early.",
      "<strong>Pick a location.</strong> Think about your daily commute, schools, hospitals and markets. Location also drives resale value.",
      "<strong>Find the home.</strong> Know what you want: the number of bedrooms, the floor, parking and amenities. Visit shortlisted homes in person.",
      "<strong>Do your due diligence.</strong> Check the title, approvals such as the ADA-sanctioned map, the RERA registration where applicable, and the builder's track record.",
      "<strong>Make an offer.</strong> Compare similar homes so you know a fair price, and ask about payment plans and discounts.",
-     "<strong>Arrange finance.</strong> Shop around for home loans and compare interest rates and EMIs before you commit.",
+     "<strong>Plan your payments.</strong> Match the builder's payment plan to your savings and cash flow before you commit.",
      "<strong>Finalise and close.</strong> Read the agreement carefully, get every cost in writing, and keep copies of all receipts and documents.",
    ]),
-   ("note", "Use the EMI calculator on any of our project pages to estimate your monthly payments before you start."),
    ("h2", "Working with an advisor"),
    ("p", "You don't have to do it alone. We help with shortlisting, site visits, comparing projects and paperwork, at no pressure. <a href=\"/contact/\">Talk to us</a> whenever you're ready."),
   ],
