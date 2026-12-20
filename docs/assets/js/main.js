@@ -8,12 +8,12 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Header: solid after scroll, hide on scroll down */
-  var hdr = $(".hdr"), lastY = 0;
+  var hdr = $(".hdr"), lastY = 0, small = window.matchMedia("(max-width: 900px)");
   function onScroll() {
     var y = window.scrollY;
     if (hdr) hdr.classList.toggle("solid", y > 40);
     if (!body.classList.contains("menu-open")) {
-      root.classList.toggle("hdr-hidden", y > 400 && y > lastY + 4);
+      root.classList.toggle("hdr-hidden", !small.matches && y > 400 && y > lastY + 4);
       if (y < lastY - 4) root.classList.remove("hdr-hidden");
     }
     lastY = y;
@@ -131,7 +131,7 @@
       es.forEach(function (e) {
         if (e.isIntersecting) {
           tabLinks.forEach(function (a) { a.classList.remove("on"); });
-          var a = map[e.target.id]; if (a) { a.classList.add("on"); a.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" }); }
+          var a = map[e.target.id]; if (a) { a.classList.add("on"); var st = a.parentNode; while (st && st.scrollWidth <= st.clientWidth) st = st.parentNode; if (st && st !== document.body) { var r1 = a.getBoundingClientRect(), r0 = st.getBoundingClientRect(); var x = st.scrollLeft + r1.left - r0.left - (st.clientWidth - r1.width) / 2; if (st.scrollTo) st.scrollTo({ left: x, behavior: reduce ? "auto" : "smooth" }); else st.scrollLeft = x; } }
         }
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
