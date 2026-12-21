@@ -769,3 +769,7 @@ p{margin:0 0 1em}
 .ifree li{display:flex;gap:12px;align-items:center}
 .ifree li span{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#121110;color:#c9a15a;font-weight:800;font-size:.8rem}
 .ifree p{margin:0;color:var(--muted)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fok{display:grid;gap:12px;padding:6px 0}
+.fok b{font-size:1.25rem}
+.fok p{margin:0}

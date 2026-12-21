@@ -171,6 +171,7 @@
   });
 
   /* Forms -> WhatsApp */
+  var MAIL = "https://formsubmit.co/ajax/info@qasswabuildtech.com";
   function wa(lines) { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener"); }
   $$("form[data-enquiry]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
@@ -186,7 +187,24 @@
       if (v("project")) L.push("Project: " + v("project"));
       if (v("visit")) L.push("Preferred site visit: " + v("visit"));
       if (v("message")) L.push("Message: " + v("message"));
-      wa(L);
+      if (v("_honey")) return;
+      var btn = form.querySelector("button[type=submit]"), btnHtml = btn.innerHTML;
+      btn.disabled = true; btn.textContent = "Sending…";
+      var data = { name: v("name"), phone: v("phone"), project: v("project") || "Not chosen", visit_day: v("visit") || "Any day", message: v("message") || "-",
+        page: location.href, _subject: "New enquiry: " + v("name") + (v("project") ? " (" + v("project") + ")" : ""), _template: "table", _captcha: "false" };
+      function done(ok) {
+        btn.disabled = false; btn.innerHTML = btnHtml;
+        if (!ok) { err.textContent = "Couldn't send right now. Opening WhatsApp instead…"; wa(L); return; }
+        var box = document.createElement("div"); box.className = "fok"; box.setAttribute("role", "status");
+        box.innerHTML = "<b>Thank you, " + v("name").replace(/[<>&"]/g, "") + "!</b><p>Your enquiry has reached our team. We'll call you back soon on " + v("phone").replace(/[<>&"]/g, "") + ".</p>";
+        var w = document.createElement("a"); w.className = "btn btn--wa btn--block"; w.href = "#"; w.textContent = "Also chat on WhatsApp";
+        w.addEventListener("click", function (ev) { ev.preventDefault(); wa(L); });
+        box.appendChild(w); form.reset(); form.appendChild(box);
+        Array.prototype.forEach.call(form.children, function (c) { if (c !== box && c.tagName !== "H3" && !c.classList.contains("x")) c.style.display = "none"; });
+      }
+      fetch(MAIL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { done(r.ok && String(j.success) === "true"); }); })
+        .catch(function () { done(false); });
     });
   });
   var finder = $("form.finder");

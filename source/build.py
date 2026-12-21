@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "33"
+VER = "34"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -442,7 +442,7 @@ def faq_list(items, cls=""):
         out.append(f'<div class="faq"><button aria-expanded="false" aria-controls="fa{abs(hash(q))%99999}">{e(q)}<i aria-hidden="true"></i></button><div class="faq-a" id="fa{abs(hash(q))%99999}"><div><p>{e(a)}</p></div></div></div>')
     return f'<div class="faqs {cls}">' + "".join(out) + "</div>"
 
-def enquiry_form(fid, title="Book a site visit", sub="Share your details and we'll reply on WhatsApp with prices, availability and visit timings.", project="", light=False, x=False):
+def enquiry_form(fid, title="Book a site visit", sub="Share your details and our team will call you back with prices, availability and visit timings.", project="", light=False, x=False):
     opts = "".join(f'<option{" selected" if n == project else ""}>{e(n)}</option>' for n in ["Not sure yet"] + [p["name"] for p in PROJECTS])
     xbtn = f'<button type="button" class="x" aria-label="Close">{I["close"]}</button>' if x else ""
     return f'''<form class="form{' form--light' if light else ''}" data-enquiry novalidate id="{fid}">{xbtn}
@@ -454,8 +454,9 @@ def enquiry_form(fid, title="Book a site visit", sub="Share your details and we'
     <div class="fld fixed"><select id="{fid}-d" name="visit" data-days><option value="">Any day that suits you</option></select><label for="{fid}-d">Preferred visit day</label><span class="caret">{I["down"]}</span></div>
     <div class="fld full"><textarea id="{fid}-m" name="message" placeholder=" "></textarea><label for="{fid}-m">Message (optional)</label></div>
   </div>
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
   <p class="ferr" role="alert" aria-live="polite"></p>
-  <button class="btn btn--block" type="submit">{I["wa"]} Send enquiry on WhatsApp</button>
+  <button class="btn btn--block" type="submit">Send enquiry <span>{I["arrow"]}</span></button>
   <p class="fnote">Prefer to talk? Call <a href="tel:{PHONE1_T}">{PHONE1}</a> or <a href="tel:{PHONE2_T}">{PHONE2}</a></p>
 </form>'''
 
@@ -923,7 +924,7 @@ privacy = page_hero("Privacy policy", "Legal", "Privacy <em>policy.</em>",
     <div class="prose">
       <p><b>Last updated: December 2026</b></p>
       <h2>What we collect</h2>
-      <p>When you send an enquiry, the form opens WhatsApp with a message containing the details you typed: your name, phone number, the project you are interested in, a preferred visit day and your message. Nothing is sent until you press send in WhatsApp. If you call or email us, we receive your phone number or email address.</p>
+      <p>When you send an enquiry, the details you typed (your name, phone number, the project you are interested in, a preferred visit day and your message) are emailed to our team at {EMAIL}. The email is delivered by FormSubmit (formsubmit.co), a form-to-email service. If you message us on WhatsApp, WhatsApp's own privacy policy applies. If you call or email us, we receive your phone number or email address.</p>
       <h2>How we use it</h2>
       <p>We use your details only to reply to your enquiry: to share prices, brochures and availability, and to arrange site visits. We may share your enquiry with the developer of the project you asked about, so they can help with your booking. We do not sell your details.</p>
       <h2>How long we keep it</h2>
