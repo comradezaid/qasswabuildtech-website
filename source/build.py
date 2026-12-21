@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "34"
+VER = "35"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"

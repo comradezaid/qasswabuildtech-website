@@ -202,9 +202,12 @@
         box.appendChild(w); form.reset(); form.appendChild(box);
         Array.prototype.forEach.call(form.children, function (c) { if (c !== box && c.tagName !== "H3" && !c.classList.contains("x")) c.style.display = "none"; });
       }
-      fetch(MAIL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { done(r.ok && String(j.success) === "true"); }); })
-        .catch(function () { done(false); });
+      var settled = false, finish = function (ok) { if (!settled) { settled = true; done(ok); } };
+      var ctl = window.AbortController ? new AbortController() : null;
+      setTimeout(function () { if (ctl) ctl.abort(); finish(false); }, 20000);
+      fetch(MAIL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { finish(r.ok && String(j.success) === "true"); }); })
+        .catch(function () { finish(false); });
     });
   });
   var finder = $("form.finder");
