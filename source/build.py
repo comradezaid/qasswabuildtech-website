@@ -12,14 +12,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "35"
+VER = "36"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
 REVIEWS_URL = "https://share.google/4MzAjgniCwEslHEZk"
 EMAIL = "info@qasswabuildtech.com"
 WA = "https://wa.me/917895541126?text=" + "Hello%20Qasswa%20Buildtech%2C%20I%27d%20like%20to%20know%20more%20about%20your%20projects."
-ADDRESS = "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road, Aligarh, U.P. 202001"
+ADDRESS = "First Floor, Paragon Plaza, A2, Anupshahr - Aligarh Road, opp. M.Y. Hospital, Manjur Garhi, Aligarh, U.P. 202001"
 FB = "https://www.facebook.com/share/19kSMR8w7e/"
 IG = "https://www.instagram.com/qasswabuildtech/"
 def gmap(q): return "https://maps.google.com/maps?q=" + q.replace(" ", "%20").replace(",", "%2C") + "&t=m&z=14&output=embed"
@@ -393,13 +393,23 @@ HOME_FAQS = [
 ]
 ORG = {
  "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": SITE + "/#org",
- "name": "Qasswa Buildtech Pvt. Ltd.", "slogan": "Client Focused. Results Driven.",
+ "name": "Qasswa Buildtech Pvt. Ltd.", "legalName": "Qasswa Buildtech Private Limited",
+ "alternateName": ["Qasswa Buildtech", "Qasswa BuildTech", "Qasswa Build Tech", "Qaswa Buildtech", "Qasswa Aligarh"],
+ "description": "Real estate company in Aligarh offering 3 & 4 BHK flats, duplex homes and villas with interest-free instalments.",
+ "slogan": "Client Focused. Results Driven.",
+ "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:30", "closes": "20:00"}],
+ "priceRange": "₹48 Lakh – ₹1.20 Cr", "currenciesAccepted": "INR",
+ "knowsAbout": ["Flats in Aligarh", "Villas in Aligarh", "Duplex homes in Aligarh", "Property in Aligarh", "Real estate investment"],
  "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/og-share.jpg",
  "telephone": ["+91-9557402520", "+91-7895541126"], "email": EMAIL,
- "address": {"@type": "PostalAddress", "streetAddress": "A2, First Floor, Paragon Plaza, opp. M.Y. Hospital, Anoopshahr Road",
+ "address": {"@type": "PostalAddress", "streetAddress": "First Floor, Paragon Plaza, A2, Anupshahr - Aligarh Road, opp. M.Y. Hospital, Manjur Garhi",
              "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "postalCode": "202001", "addressCountry": "IN"},
- "areaServed": "Aligarh", "sameAs": [FB, IG, REVIEWS_URL],
+ "areaServed": [{"@type": "City", "name": "Aligarh"}, {"@type": "AdministrativeArea", "name": "Aligarh district, Uttar Pradesh"}], "sameAs": [FB, IG, REVIEWS_URL],
 }
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Qasswa Buildtech",
+           "alternateName": ["Qasswa Buildtech Pvt. Ltd.", "qasswabuildtech.com"], "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-IN"}
+def price_num(t):
+    v = float(t.replace("₹", "").split()[0]); return int(v * (10000000 if "Cr" in t else 100000))
 NAV = [("Home", "/"), ("About", "/about/"), ("Projects", "/projects/"), ("Services", "/services/"), ("Blog", "/blog/"), ("Contact", "/contact/")]
 
 # ---------------------------------------------------------------- components
@@ -502,7 +512,16 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
     nav = "".join(navitem(t, h) for t, h in NAV)
     dnav = "".join(f'<a href="{h}">{t}<small>0{i}</small></a>' for i, (t, h) in enumerate(NAV, 1))
     dproj = "".join(f'<a href="/projects/{p["slug"]}/"><img src="/assets/img/{p.get("card_img", p["cover"])}-640.webp" alt="" loading="lazy" width="64" height="48">{e(p["name"])}</a>' for p in PROJECTS)
-    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in [ORG] + (ld or []))
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
+    if path != "/":
+        bits = [b for b in path.strip("/").split("/") if b]
+        acc = ""
+        for i, b in enumerate(bits):
+            acc += "/" + b
+            nm = title.split(" | ")[0].split(": ")[0] if i == len(bits) - 1 else {"projects": "Projects", "blog": "Blog"}.get(b, b.title())
+            crumbs.append({"@type": "ListItem", "position": i + 2, "name": nm, "item": SITE + acc + "/"})
+    extra = [WEBSITE] if path == "/" else [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in [ORG] + extra + (ld or []))
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -559,7 +578,7 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
           <a href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{I["wa"]}</a>
         </div>
       </div>
-      <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for t, h in NAV)}</ul></div>
+      <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for t, h in NAV)}<li><a href="/property-in-aligarh/">Property in Aligarh</a></li></ul></div>
       <div><h4>Projects</h4><ul>{"".join(f'<li><a href="/projects/{p["slug"]}/">{e(p["name"])}</a></li>' for p in PROJECTS)}</ul></div>
       <div><h4>Get in touch</h4><ul>
         <li>{e(ADDRESS)}</li>
@@ -626,8 +645,7 @@ def reviews_section(alt=False):
 home = f'''<section class="hero" aria-label="Featured projects">
   <div class="slides">{slides}</div>
   <div class="hero-in"><div class="wrap">
-    <span class="kicker">Welcome to Qasswa Buildtech Pvt. Ltd.</span>
-    <h1><span class="ln"><span>Aligarh's trusted</span></span><span class="ln"><span>real estate</span></span><span class="ln"><span><em>partner.</em></span></span></h1>
+    <h1><span class="kicker">Welcome to Qasswa Buildtech Pvt. Ltd.</span><span class="ln"><span>Aligarh's trusted</span></span><span class="ln"><span>real estate</span></span><span class="ln"><span><em>partner.</em></span></span></h1>
     <div class="hero-row">
       <div>
         <p class="lead">3 &amp; 4 BHK apartments, duplex homes and villas from ₹48 Lakh, across six ongoing projects, with honest guidance at every step. Interest-free instalments available.</p>
@@ -705,8 +723,8 @@ home = f'''<section class="hero" aria-label="Featured projects">
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQS]}
 pages = {}
-pages["/"] = ("Qasswa Buildtech | Trusted Real Estate Company in Aligarh",
-  "Qasswa Buildtech is a trusted real estate company in Aligarh offering quality apartments, villas, duplex homes and plots. Book a site visit today.",
+pages["/"] = ("Qasswa Buildtech Pvt. Ltd. | Flats, Villas & Property in Aligarh",
+  "Qasswa Buildtech Pvt. Ltd., Aligarh: 3 & 4 BHK flats, duplex homes and villas from ₹48 Lakh with interest-free instalments. Call +91 95574 02520.",
   home, "Home", "og-share.jpg", None, True)
 
 # ---------------------------------------------------------------- PROJECTS INDEX
@@ -717,9 +735,10 @@ pidx = page_hero("Projects", "Residential projects", "Our <em>signature</em> pro
   <div class="wrap">
     <div class="sec-head"><div><span class="label">{len(PROJECTS)} projects</span><h2>Explore by type.</h2></div>{filters_bar("all-grid")}</div>
     <div class="pgrid pgrid--{len(PROJECTS)}" id="all-grid">{"".join(pcard(p, "h2", f"d{i}") for i, p in enumerate(PROJECTS))}</div>
+    <p class="pia-note" style="margin-top:28px">{arrow_link("/property-in-aligarh/", "Compare prices of all property in Aligarh")}</p>
   </div>
 </section>'''
-pages["/projects/"] = ("Residential Projects in Aligarh", "Explore Qasswa Buildtech's 6 ongoing residential projects in Aligarh: 3 & 4 BHK apartments, duplex homes and villas, with photos and floor plans.", pidx, "Projects", "al-bilal-elevation.jpg", None, False)
+pages["/projects/"] = ("Flats, Villas & Duplex for Sale in Aligarh | Qasswa Buildtech", "Explore Qasswa Buildtech's 6 ongoing residential projects in Aligarh: 3 & 4 BHK apartments, duplex homes and villas, with photos and floor plans.", pidx, "Projects", "al-bilal-elevation.jpg", None, False)
 
 # ---------------------------------------------------------------- PROJECT DETAIL
 def detail(p):
@@ -823,7 +842,12 @@ def detail(p):
 </section>'''
     ld = [{"@context": "https://schema.org", "@type": "Residence", "name": p["name"], "url": f"{SITE}/projects/{p['slug']}/",
            "image": f"{SITE}/assets/img/{p['cover']}-1080.webp", "description": " ".join(p["overview"])[:300],
-           "address": {"@type": "PostalAddress", "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "addressCountry": "IN"}},
+           "address": {"@type": "PostalAddress", "streetAddress": p["area_label"].replace(", Aligarh", ""), "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "addressCountry": "IN"},
+           "containedInPlace": {"@type": "City", "name": "Aligarh"}},
+          {"@context": "https://schema.org", "@type": "Product", "name": p["name"] + ", Aligarh", "description": p["tagline"] + " in " + p["area_label"] + ".",
+           "image": f"{SITE}/assets/img/{p['cover']}-1080.webp", "brand": {"@type": "Organization", "name": "Qasswa Buildtech"}, "category": p["type"],
+           "offers": {"@type": "Offer", "priceCurrency": "INR", "price": price_num(p["price"]), "availability": "https://schema.org/InStock",
+                      "url": f"{SITE}/projects/{p['slug']}/", "seller": {"@id": SITE + "/#org"}}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]}]
     return main, ld
 
@@ -1040,6 +1064,53 @@ for i, b in enumerate(POSTS):
            "author": {"@type": "Organization", "name": "Qasswa Buildtech"}, "publisher": {"@id": SITE + "/#org"}}]
     pages[f"/blog/{b['slug']}/"] = (b["title"], b["excerpt"], main, "Blog", "bc-" + b["slug"] + ".jpg", ld, False)
 
+# ---------------------------------------------------------------- PROPERTY IN ALIGARH (search landing page)
+def _cfg(x): return {"aster-villas": "4 Bed villas"}.get(x["slug"], dict(x["card"]).get("Config", ""))
+def _size(x):
+    c = dict(x["card"])
+    return c["Area"] if "Area" in c else (c["Plot"] + " plot" if "Plot" in c else "On request")
+_flats3 = [x for x in PROJECTS if "apartment" in x["tags"] and "3" in _cfg(x)]
+_flats4 = [x for x in PROJECTS if "apartment" in x["tags"] and "4" in _cfg(x)]
+_villas = [x for x in PROJECTS if "duplex" in x["tags"]]
+_rows = "".join(f'<tr><th><a href="/projects/{x["slug"]}/">{e(x["name"])}</a></th><td>{e(x["type"])}</td><td>{e(_cfg(x))}</td><td>{e(_size(x))}</td><td>{e(x["area_label"].replace(", Aligarh", ""))}</td><td><b>{e(x["price"])}</b></td></tr>' for x in sorted(PROJECTS, key=lambda y: price_num(y["price"])))
+PIA_FAQS = [
+ ("What is the price of a flat in Aligarh?", "At Qasswa Buildtech's projects, 3 & 4 BHK flats start from ₹48 Lakh at SkyView, ₹50 Lakh at Aligarh Luxury Apartment, ₹65 Lakh at Al Bilal Heights and ₹70 Lakh at Cosmos Heights. Duplex homes and villas start from ₹1 Cr. Call us for the full price list."),
+ ("Which areas of Aligarh do your projects cover?", "Our projects are on the Baraula Bypass, Manzoorgarhi Road, Delhi Bypass Road (Manjoor Garhi), Chilkora near Rainbow III, near Monarch Apartment, and in central Aligarh."),
+ ("Do you offer instalments on property in Aligarh?", "Yes. Interest-free instalments are available: pay a down payment at booking, then instalments until the project is complete. No interest is charged."),
+ ("Are your projects ADA approved?", "Aligarh Luxury Apartment and SkyView are ADA approved, as stated in their brochures. Ask us about the approvals for any other project before you book."),
+ ("How do I book a site visit?", f"Call {PHONE1} or {PHONE2}, message us on WhatsApp, or send an enquiry from our website. Our office is at {ADDRESS}."),
+]
+def _grid(lst): return '<div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + "".join(pcard(x, "h3", f"d{i}") for i, x in enumerate(lst)) + "</div>"
+pia = page_hero("Property in Aligarh", "Property for sale in Aligarh", "Property for sale <em>in Aligarh.</em>",
+  f"New 3 & 4 BHK flats, duplex homes and villas across Aligarh from ₹48 Lakh, with interest-free instalments. {len(PROJECTS)} ongoing projects, one trusted team: Qasswa Buildtech Pvt. Ltd.",
+  "sky-day", "SkyView, Aligarh") + f"""
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label">Prices at a glance</span><h2>New projects in Aligarh, <em>compared.</em></h2></div></div>
+    <div class="tbl-wrap"><table class="info-t pia-t"><thead><tr><th>Project</th><th>Type</th><th>Configuration</th><th>Size</th><th>Location</th><th>Starting price</th></tr></thead><tbody>{_rows}</tbody></table></div>
+    <p class="pia-note">Starting prices. Interest-free instalments available on every project. Call for the full price list and availability.</p>
+  </div>
+</section>
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head"><div><span class="label">Apartments</span><h2>3 BHK flats <em>in Aligarh.</em></h2></div></div>{_grid(_flats3)}
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="label">Apartments</span><h2>4 BHK flats <em>in Aligarh.</em></h2></div></div>{_grid(_flats4)}
+</div></section>
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head"><div><span class="label">Duplex &amp; villas</span><h2>Duplex homes and villas <em>in Aligarh.</em></h2></div></div>{_grid(_villas)}
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <div class="sec-head"><div><span class="label">Questions</span><h2>Buying property <em>in Aligarh.</em></h2></div></div>
+  {faq_list(PIA_FAQS)}
+</div></section>"""
+_pia_ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Property for sale in Aligarh by Qasswa Buildtech",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/projects/{x['slug']}/", "name": x["name"]} for i, x in enumerate(PROJECTS)]},
+           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PIA_FAQS]}]
+pages["/property-in-aligarh/"] = ("Property for Sale in Aligarh: Flats, Villas & Duplex from ₹48 Lakh",
+  "New flats, duplex homes and villas for sale in Aligarh from ₹48 Lakh: compare prices, sizes and locations of 6 projects. Interest-free instalments.",
+  pia, "Projects", "og-share.jpg", _pia_ld, False)
+
 # ---------------------------------------------------------------- write
 for path, (title, desc, body, active, og, ld, hero) in pages.items():
     out = ROOT + path + "index.html"
@@ -1050,7 +1121,7 @@ for path, (title, desc, body, active, og, ld, hero) in pages.items():
 nf = f'''<section class="nf"><div class="wrap"><p class="big">404</p><h1>This page has moved.</h1><p class="lead" style="margin:0 auto 32px">The page you were looking for doesn't exist. Explore our projects instead.</p><div class="btns" style="justify-content:center"><a class="btn" href="/projects/">View projects</a><a class="btn btn--ghost-l" href="/">Back to home</a></div></div></section>'''
 open(ROOT + "/404.html", "w").write(layout("/404.html", "Page not found", "This page has moved or no longer exists. Explore Qasswa Buildtech's residential projects in Aligarh instead.", nf).replace(f'<link rel="canonical" href="{SITE}/404.html">', '<meta name="robots" content="noindex">'))
 open(ROOT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-open(ROOT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-12-19</lastmod></url>\n" for p in pages) + "</urlset>\n")
+open(ROOT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 open(ROOT + "/_redirects", "w").write("""/about-me/          /about/        301
 /about-me           /about/        301
 /blog/skyview-vs-aligarh-luxury-apartment/  /blog/  301

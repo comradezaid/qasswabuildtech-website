@@ -773,3 +773,11 @@ p{margin:0 0 1em}
 .fok{display:grid;gap:12px;padding:6px 0}
 .fok b{font-size:1.25rem}
 .fok p{margin:0}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.pia-t{min-width:760px;margin:0}
+.pia-t thead th{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);text-align:left}
+.pia-t th a{color:inherit;font-weight:700}
+.pia-note{color:var(--muted);margin-top:14px}
+.wrap.narrow{max-width:860px}
+.hero h1 .kicker{display:flex;font-family:var(--sans);line-height:1.4}
+.pia-t{table-layout:auto}.pia-t th,.pia-t td{overflow-wrap:normal;white-space:normal}.pia-t th:first-child{min-width:150px}
