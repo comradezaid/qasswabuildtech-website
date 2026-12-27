@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "37"
+VER = "38"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -392,14 +392,14 @@ HOME_FAQS = [
  ("Where is your office?", ADDRESS + ". You're welcome to visit us."),
 ]
 ORG = {
- "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": SITE + "/#org",
+ "@context": "https://schema.org", "@type": ["RealEstateAgent", "HomeAndConstructionBusiness"], "@id": SITE + "/#org",
  "name": "Qasswa Buildtech Pvt. Ltd.", "legalName": "Qasswa Buildtech Private Limited",
  "alternateName": ["Qasswa Buildtech", "Qasswa BuildTech", "Qasswa Build Tech", "Qaswa Buildtech", "Qasswa Aligarh"],
- "description": "Real estate company in Aligarh offering 3 & 4 BHK flats, duplex homes and villas with interest-free instalments.",
+ "description": "Residential real estate development and consultancy company in Aligarh, specialising in collaboration and development-partnership projects. Offers 3 & 4 BHK flats, duplex homes and villas with interest-free instalments.",
  "slogan": "Client Focused. Results Driven.",
  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:30", "closes": "20:00"}],
  "priceRange": "₹48 Lakh – ₹1.20 Cr", "currenciesAccepted": "INR",
- "knowsAbout": ["Flats in Aligarh", "Villas in Aligarh", "Duplex homes in Aligarh", "Property in Aligarh", "Real estate investment"],
+ "knowsAbout": ["Residential real estate development", "Development partnerships", "Real estate consultancy", "Flats in Aligarh", "Villas in Aligarh", "Duplex homes in Aligarh", "Property in Aligarh", "Real estate investment"],
  "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/og-share.jpg",
  "telephone": ["+91-9557402520", "+91-7895541126"], "email": EMAIL,
  "address": {"@type": "PostalAddress", "streetAddress": "A2, First Floor, Paragon Plaza, Opp. M.Y. Hospital, Anoopshahr Road, near FM Tower",
@@ -571,7 +571,7 @@ def layout(path, title, desc, main, active=None, og="og-share.jpg", ld=None, her
     <div class="ftr-main">
       <div>
         <img src="/assets/img/logo-light.webp" width="480" height="330" alt="Qasswa Buildtech" loading="lazy">
-        <p>A professionally managed real estate company in Aligarh, offering quality apartments, villas and plots with trusted developers.</p>
+        <p>A residential real estate development and consultancy company in Aligarh, offering quality apartments, villas and plots with trusted developers.</p>
         <div class="soc">
           <a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{I["fb"]}</a>
           <a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{I["ig"]}</a>
@@ -697,7 +697,7 @@ home = f'''<section class="hero" aria-label="Featured projects">
       <div class="rv">
         <span class="label">Who we are</span>
         <h2 id="who-h" class="statement">A real estate partner that puts <em>your family's future</em> first, not the sale.</h2>
-        <p>Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company based in Aligarh, specialising in high-quality residential properties: apartments, villas and plots. We carry out extensive market research to find the most suitable homes for our clients.</p>
+        <p>Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate development and consultancy company based in Aligarh. We build homes through collaboration and development partnerships, and help buyers choose high-quality residential properties: apartments, villas and plots. We carry out extensive market research to find the most suitable homes for our clients.</p>
         <p>We work hand in hand with reputable builders and developers who have earned goodwill in the market, so every family we serve finds a home that truly fits.</p>
         <div class="btns" style="margin-top:30px">{arrow_link("/about/", "Our story")}</div>
       </div>
@@ -724,7 +724,7 @@ home = f'''<section class="hero" aria-label="Featured projects">
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQS]}
 pages = {}
 pages["/"] = ("Qasswa Buildtech Pvt. Ltd. | Flats, Villas & Property in Aligarh",
-  "Qasswa Buildtech Pvt. Ltd., Aligarh: 3 & 4 BHK flats, duplex homes and villas from ₹48 Lakh with interest-free instalments. Call +91 95574 02520.",
+  "Qasswa Buildtech Pvt. Ltd., Aligarh: residential real estate development and consultancy. 3 & 4 BHK flats, duplexes and villas from ₹48 Lakh.",
   home, "Home", "og-share.jpg", None, True)
 
 # ---------------------------------------------------------------- PROJECTS INDEX
@@ -881,7 +881,7 @@ about = page_hero("About", "About us", "Built on trust, <em>one family at a time
     <div class="prose rv d1">
       <span class="label">Our story</span>
       <h2>Built on trust, <em>transparency</em> and care.</h2>
-      <p>Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company based in Aligarh, specialising in high-quality residential properties, including apartments, villas and plots. Our team carries out extensive market research to identify the most suitable properties for our clients.</p>
+      <p>Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate development and consultancy company based in Aligarh. We specialise in residential development through collaboration and development-partnership projects, and in helping buyers choose high-quality apartments, villas and plots. Our team carries out extensive market research to identify the most suitable properties for our clients.</p>
       <p>Our collaborative approach with reputable builders and developers, who have earned goodwill in the market, means we can meet the diverse needs of every client.</p>
       <p>We're dedicated to exceptional customer service. Our experts give reliable, trustworthy advice and guide you through every step of the process. We keep our dealings transparent and give you accurate information, because we know how important it is to find the right home.</p>
     </div>
@@ -898,18 +898,19 @@ about = page_hero("About", "About us", "Built on trust, <em>one family at a time
 </section>
 {reviews_section()}
 @@IGABOUT@@'''
-pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a professionally managed real estate company in Aligarh. Learn about our story, vision, mission and values.", about, "About", "og-share.jpg", None, False)
+pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a residential real estate development and consultancy company in Aligarh. Learn about our story, vision, mission and values.", about, "About", "og-share.jpg", None, False)
 
 # ---------------------------------------------------------------- SERVICES
 SVC_LONG = [
+ ("Residential real estate development", "We specialise in developing residential projects through collaboration and development partnerships: we build homes such as duplexes and sell them, and we partner with landowners and developers on construction. We offer end-to-end solutions covering project conceptualisation, planning, construction and marketing, tailored to the needs of our investors and clients. At Al Bilal Heights, now about 90% complete, Qasswa Buildtech is a partner and investor."),
  ("Helping you choose the right home", "Tell us your budget, family size and preferred area. We shortlist from our six ongoing projects, from 3 BHK flats at ₹48 Lakh to 4-bedroom duplexes at ₹1.20 Cr, and explain the trade-offs honestly: size, floor, location, approval status and possession."),
  ("Site visits, arranged for you", "We book a time that suits you, meet you at the site and walk you through the building, the floor plans and the neighbourhood, so you can see the real thing before you decide."),
  ("Prices, brochures and paperwork", "We send current price lists, brochures and payment plans on WhatsApp, explain covered, super and carpet area, and help you check approvals and documents before you pay a booking amount."),
  ("Marketing for developers", "As promoter for SkyView, Aligarh Luxury Apartment, Cosmos Heights, Ashiyana Greens and Aster Villas, we market projects to serious buyers and manage enquiries and site visits from first call to booking."),
- ("Partnership and investment", "We invest alongside developers we trust. At Al Bilal Heights, now about 90% complete, Qasswa Buildtech is a partner and investor, and we advise clients who want to buy property as an investment."),
+ ("Investment advisory", "We advise clients who want to buy property as an investment: which project, which unit and what to expect, based on our own experience investing alongside developers we trust."),
 ]
 services = page_hero("Services", "Our services", "Everything you need to buy, sell or <em>invest.</em>",
-  "From your first call to the day you get the keys: shortlisting, site visits, prices, paperwork and honest advice.", "sky-day", "SkyView, Aligarh") + f'''
+  "Residential development and real estate consultancy: we build homes through development partnerships, and guide buyers from the first call to the day they get the keys.", "sky-day", "SkyView, Aligarh") + f'''
 <section class="sec">
   <div class="wrap">
     {"".join(f'<div class="svc-row rv"><span class="n">0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(SVC_LONG))}
@@ -922,7 +923,7 @@ services = page_hero("Services", "Our services", "Everything you need to buy, se
   </div>
 </section>
 '''
-pages["/services/"] = ("Real Estate Services in Aligarh", "Property marketing and sales, site visits, residential development and investment advisory in Aligarh from Qasswa Buildtech.", services, "Services", "og-share.jpg", None, False)
+pages["/services/"] = ("Residential Development & Real Estate Consultancy in Aligarh", "Qasswa Buildtech: residential development through collaboration and development partnerships, plus real estate consultancy, sales and investment advice in Aligarh.", services, "Services", "og-share.jpg", None, False)
 
 # ---------------------------------------------------------------- CONTACT
 contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.</em>",
