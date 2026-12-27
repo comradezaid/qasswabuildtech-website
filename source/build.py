@@ -12,18 +12,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "36"
+VER = "37"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
 REVIEWS_URL = "https://share.google/4MzAjgniCwEslHEZk"
 EMAIL = "info@qasswabuildtech.com"
 WA = "https://wa.me/917895541126?text=" + "Hello%20Qasswa%20Buildtech%2C%20I%27d%20like%20to%20know%20more%20about%20your%20projects."
-ADDRESS = "First Floor, Paragon Plaza, A2, Anupshahr - Aligarh Road, opp. M.Y. Hospital, Manjur Garhi, Aligarh, U.P. 202001"
+ADDRESS = "A2, First Floor, Paragon Plaza, Opp. M.Y. Hospital, Anoopshahr Road, near FM Tower, Aligarh"
 FB = "https://www.facebook.com/share/19kSMR8w7e/"
 IG = "https://www.instagram.com/qasswabuildtech/"
 def gmap(q): return "https://maps.google.com/maps?q=" + q.replace(" ", "%20").replace(",", "%2C") + "&t=m&z=14&output=embed"
-OFFICE_MAP = gmap("Paragon Plaza, Anoopshahr Road, Aligarh 202001")
+OFFICE_MAP = gmap("Paragon Plaza, Anoopshahr Road, near FM Tower, Aligarh")
 
 # ---------------------------------------------------------------- icons
 def svg(p, fill=False, sw="1.6"):
@@ -402,7 +402,7 @@ ORG = {
  "knowsAbout": ["Flats in Aligarh", "Villas in Aligarh", "Duplex homes in Aligarh", "Property in Aligarh", "Real estate investment"],
  "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/og-share.jpg",
  "telephone": ["+91-9557402520", "+91-7895541126"], "email": EMAIL,
- "address": {"@type": "PostalAddress", "streetAddress": "First Floor, Paragon Plaza, A2, Anupshahr - Aligarh Road, opp. M.Y. Hospital, Manjur Garhi",
+ "address": {"@type": "PostalAddress", "streetAddress": "A2, First Floor, Paragon Plaza, Opp. M.Y. Hospital, Anoopshahr Road, near FM Tower",
              "addressLocality": "Aligarh", "addressRegion": "Uttar Pradesh", "postalCode": "202001", "addressCountry": "IN"},
  "areaServed": [{"@type": "City", "name": "Aligarh"}, {"@type": "AdministrativeArea", "name": "Aligarh district, Uttar Pradesh"}], "sameAs": [FB, IG, REVIEWS_URL],
 }
@@ -938,7 +938,7 @@ contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.
     <div>{faq_list(HOME_FAQS)}</div>
   </div>
 </section>'''
-pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, Aligarh.", contact, "Contact", "og-share.jpg", [faq_ld], False)
+pages["/contact/"] = ("Contact Us", f"Contact Qasswa Buildtech in Aligarh. Call {PHONE1} or {PHONE2}, WhatsApp us, or visit our office at Paragon Plaza, Anoopshahr Road, near FM Tower, Aligarh.", contact, "Contact", "og-share.jpg", [faq_ld], False)
 
 # ---------------------------------------------------------------- PRIVACY
 privacy = page_hero("Privacy policy", "Legal", "Privacy <em>policy.</em>",
