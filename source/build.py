@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "qasswa-website"))
 SITE = "https://qasswabuildtech.com"
 IMG = ROOT + "/assets/img/"
-VER = "38"
+VER = "39"
 
 PHONE1, PHONE1_T = "+91 95574 02520", "+919557402520"
 PHONE2, PHONE2_T = "+91 78955 41126", "+917895541126"
@@ -388,7 +388,6 @@ HOME_FAQS = [
  ("How do I book a site visit?", "Fill in the enquiry form, message us on WhatsApp or call +91 95574 02520 or +91 78955 41126. We'll schedule a visit at a time that suits you."),
  ("How much do your homes cost?", "Starting prices: SkyView from ₹48 Lakh, Aligarh Luxury Apartment from ₹50 Lakh, Al Bilal Heights from ₹65 Lakh, Cosmos Heights from ₹70 Lakh, Aster Villas from ₹1 Cr and Ashiyana Greens duplexes at ₹1.20 Cr. Prices depend on the unit and floor, so contact us for the full price list. Brochures are available to download on the project pages, or we can send them on WhatsApp."),
  ("Do you offer instalments?", "Yes. Interest-free instalments are available: pay a down payment at booking, then monthly instalments until the project is complete. No interest is charged. Ask us for the exact schedule for your project."),
- ("Do you help property investors?", "Yes. Our investment advisory service gives tailored insights so you can make informed, profitable real estate decisions."),
  ("Where is your office?", ADDRESS + ". You're welcome to visit us."),
 ]
 ORG = {
@@ -903,11 +902,9 @@ pages["/about/"] = ("About Us", "Qasswa Buildtech Pvt. Ltd. is a residential rea
 # ---------------------------------------------------------------- SERVICES
 SVC_LONG = [
  ("Residential real estate development", "We specialise in developing residential projects through collaboration and development partnerships: we build homes such as duplexes and sell them, and we partner with landowners and developers on construction. We offer end-to-end solutions covering project conceptualisation, planning, construction and marketing, tailored to the needs of our investors and clients. At Al Bilal Heights, now about 90% complete, Qasswa Buildtech is a partner and investor."),
- ("Helping you choose the right home", "Tell us your budget, family size and preferred area. We shortlist from our six ongoing projects, from 3 BHK flats at ₹48 Lakh to 4-bedroom duplexes at ₹1.20 Cr, and explain the trade-offs honestly: size, floor, location, approval status and possession."),
+ ("Helping you choose the right home", "Tell us your budget, family size and preferred area. We shortlist homes that match what you need and explain the trade-offs honestly: size, floor, location, approval status and possession."),
  ("Site visits, arranged for you", "We book a time that suits you, meet you at the site and walk you through the building, the floor plans and the neighbourhood, so you can see the real thing before you decide."),
- ("Prices, brochures and paperwork", "We send current price lists, brochures and payment plans on WhatsApp, explain covered, super and carpet area, and help you check approvals and documents before you pay a booking amount."),
  ("Marketing for developers", "As promoter for SkyView, Aligarh Luxury Apartment, Cosmos Heights, Ashiyana Greens and Aster Villas, we market projects to serious buyers and manage enquiries and site visits from first call to booking."),
- ("Investment advisory", "We advise clients who want to buy property as an investment: which project, which unit and what to expect, based on our own experience investing alongside developers we trust."),
 ]
 services = page_hero("Services", "Our services", "Everything you need to buy, sell or <em>invest.</em>",
   "Residential development and real estate consultancy: we build homes through development partnerships, and guide buyers from the first call to the day they get the keys.", "sky-day", "SkyView, Aligarh") + f'''
@@ -923,7 +920,7 @@ services = page_hero("Services", "Our services", "Everything you need to buy, se
   </div>
 </section>
 '''
-pages["/services/"] = ("Residential Development & Real Estate Consultancy in Aligarh", "Qasswa Buildtech: residential development through collaboration and development partnerships, plus real estate consultancy, sales and investment advice in Aligarh.", services, "Services", "og-share.jpg", None, False)
+pages["/services/"] = ("Residential Development & Real Estate Consultancy in Aligarh", "Qasswa Buildtech: residential development through collaboration and development partnerships, plus real estate consultancy, site visits and sales in Aligarh.", services, "Services", "og-share.jpg", None, False)
 
 # ---------------------------------------------------------------- CONTACT
 contact = page_hero("Contact", "Contact us", "Let's find your home <em>together.</em>",
